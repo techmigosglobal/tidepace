@@ -82,7 +82,11 @@ struct PlannerFailure: LocalizedError {
     }
 
     func capture(_ draft: TaskDraft, important: Bool, energy: String) -> Bool {
-        guard !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
+        guard !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              draft.title.count <= 2000, (5...480).contains(draft.duration),
+              ["High", "Any", "Low"].contains(energy) else {
+            message = "Choose a title under 2,000 characters and a duration between 5 minutes and 8 hours."; return false
+        }
         return perform {
             context.insert(PlannerTask(title: draft.title, duration: draft.duration, dueAt: draft.dueAt,
                                        importance: important, energy: energy))
@@ -91,8 +95,9 @@ struct PlannerFailure: LocalizedError {
 
     func editTask(_ task: PlannerTask, title: String, duration: Int, dueAt: Date?, important: Bool,
                   energy: String, scheduled: Bool, start: Date, locked: Bool) -> Bool {
-        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            message = "Give this thought a title."; return false
+        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, title.count <= 2000,
+              (5...480).contains(duration), ["High", "Any", "Low"].contains(energy) else {
+            message = "Choose a title under 2,000 characters and a duration between 5 minutes and 8 hours."; return false
         }
         let existing = block(task.id)?.value
         let end = time.calendar.date(byAdding: .minute, value: duration, to: start) ?? start
@@ -157,7 +162,12 @@ struct PlannerFailure: LocalizedError {
         }
     }
     func deleteTask(_ task: PlannerTask) -> Bool {
-        perform { replaceBlock(task.id, with: nil); context.delete(task) }
+        perform {
+            replaceBlock(task.id, with: nil)
+            for snapshot in snapshots { context.delete(snapshot) }
+            for proposal in try context.fetch(FetchDescriptor<ReplanProposal>()) { context.delete(proposal) }
+            context.delete(task)
+        }
     }
     func replaceBlock(_ taskId: UUID, with value: BlockValue?) {
         for old in blocks where old.taskId == taskId { context.delete(old) }
@@ -246,6 +256,10 @@ struct PlannerFailure: LocalizedError {
             for change in safe {
                 if let restored = change.from {
                     let interval = DateInterval(start: restored.start, end: restored.end)
+                    guard let hours = time.bounds(on: restored.start, start: preferences.startMinute, end: preferences.endMinute),
+                          restored.start >= hours.start, restored.end <= hours.end else {
+                        throw PlannerFailure(message: "Undo no longer fits your planning hours. Restore those hours or choose a new time; nothing was changed.")
+                    }
                     let occupied = others.filter { $0.taskId != restored.taskId }.map { DateInterval(start: $0.start, end: $0.end) }
                         + constraints.map { DateInterval(start: $0.start, end: $0.end) }
                     if occupied.contains(where: { DayTime.overlaps(interval, $0) }) {
@@ -262,7 +276,10 @@ struct PlannerFailure: LocalizedError {
     }
 
     func updatePreferences(start: Int, end: Int, duration: Int) -> Bool {
-        guard end > start else { message = "Planning hours must end after they start."; return false }
+        guard (0...1439).contains(start), (1...1439).contains(end), end > start,
+              (5...240).contains(duration) else {
+            message = "Choose valid daytime planning hours and a default duration between 5 and 240 minutes."; return false
+        }
         return perform {
             preferences.startMinute = start; preferences.endMinute = end; preferences.defaultDuration = duration
         }

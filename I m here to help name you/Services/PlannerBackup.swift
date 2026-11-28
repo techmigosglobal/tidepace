@@ -80,7 +80,12 @@ extension TaskRepository {
         let value = PlannerBackup(format: "pacevyn-planner-v1", exportedAt: Date(), tasks: tasks.map(\.value),
             blocks: blocks.map(\.value), commitments: constraints.map { BackupCommitment(id: $0.id, title: $0.title, start: $0.start, end: $0.end) },
             preferences: BackupPreferences(startMinute: preferences.startMinute, endMinute: preferences.endMinute, defaultDuration: preferences.defaultDuration))
-        return try BackupDocument(data: value.encoded())
+        try value.validate()
+        let data = try value.encoded()
+        guard data.count <= 5_000_000 else {
+            throw PlannerFailure(message: "This planner exceeds the 5 MB backup limit. Export is stopped so you don't save a file that cannot be imported. Your local data is unchanged.")
+        }
+        return BackupDocument(data: data)
     }
     func restore(_ backup: PlannerBackup) -> Bool {
         var queued = 0

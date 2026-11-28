@@ -21,6 +21,10 @@ struct DaySettingsSheet: View {
                         Text("Smart defaults, shaped around your real day.").font(.subheadline).foregroundStyle(FlowTheme.secondary)
                     }.padding(.vertical, 8)
                 }
+                Section("Quick starting points") {
+                    Button("Workday · 9 AM to 5 PM") { setHours(540, 1020) }
+                    Button("Evening · 5 PM to 11:45 PM") { setHours(1020, 1425) }
+                }
                 Section {
                     DatePicker("Day begins", selection: $start, displayedComponents: .hourAndMinute)
                     DatePicker("Day ends", selection: $end, displayedComponents: .hourAndMinute)
@@ -45,6 +49,10 @@ struct DaySettingsSheet: View {
                 ToolbarItem(placement: .confirmationAction) { Button("Save", action: save).fontWeight(.semibold) }
             }.plannerAlerts(store)
         }
+    }
+    private func setHours(_ a: Int, _ b: Int) {
+        start = store.time.at(a, on: Date()) ?? start
+        end = store.time.at(b, on: Date()) ?? end
     }
     private func save() {
         let calendar = store.time.calendar

@@ -14,8 +14,9 @@ import SwiftData
 
 extension TaskRepository {
     func saveCommitment(existing: TimeConstraint?, title: String, start: Date, end: Date) -> Bool {
-        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, end > start else {
-            message = "Add a title and choose an end after the start."; return false
+        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, title.count <= 2000,
+              end > start, end.timeIntervalSince(start) <= 31 * 86400 else {
+            message = "Choose a title under 2,000 characters and an end after the start, within 31 days."; return false
         }
         let interval = DateInterval(start: start, end: end)
         let blocked = blocks.contains { DayTime.overlaps(interval, DateInterval(start: $0.start, end: $0.end)) }

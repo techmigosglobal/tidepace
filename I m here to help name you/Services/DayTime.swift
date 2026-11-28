@@ -30,10 +30,10 @@ struct DayTime: Sendable {
         let minute = c.minute ?? 0
         let fractional = (c.second ?? 0) > 0 || (c.nanosecond ?? 0) > 0
         let rounded = ((minute + (fractional ? 1 : 0) + 14) / 15) * 15
-        let start = calendar.date(bySettingHour: c.hour ?? 0, minute: 0, second: 0, of: date) ?? date
-        let candidate = calendar.date(byAdding: .minute, value: rounded, to: start) ?? date
-        // Calendar hour-setting may select the first repeated hour during fall-back.
-        return candidate >= date ? candidate : candidate.addingTimeInterval(3600)
+        let minuteStart = calendar.dateInterval(of: .minute, for: date)?.start
+            ?? date.addingTimeInterval(-Double(c.second ?? 0))
+        let remaining = rounded - minute
+        return calendar.date(byAdding: .minute, value: remaining, to: minuteStart) ?? date
     }
     func clock(_ date: Date) -> String {
         let formatter = DateFormatter()

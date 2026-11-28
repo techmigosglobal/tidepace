@@ -32,23 +32,43 @@ import UIKit
         } catch { enabled = false; feedback = "Couldn't request permission. Your planner still works without reminders." }
     }
     func sync(tasks: [TaskValue], blocks: [BlockValue]) {
-        syncing?.cancel()
+        let previous = syncing
+        previous?.cancel()
         let taskIDs = Set(tasks.filter { !$0.completed }.map(\.id))
         let candidates = blocks.filter { taskIDs.contains($0.taskId) && $0.start > Date() }
         syncing = Task {
+            await previous?.value
+            guard !Task.isCancelled else { return }
             await refresh()
             guard !Task.isCancelled else { return }
             let pending = await center.pendingNotificationRequests()
             guard !Task.isCancelled else { return }
-            center.removePendingNotificationRequests(withIdentifiers: pending.filter { $0.identifier.hasPrefix("pacevyn-") }.map(\.identifier))
+            let obsolete = pending.filter { request in
+                if request.identifier.hasPrefix("pacevyn-start-") { return true }
+                if request.identifier.hasPrefix("pacevyn-snooze-") {
+                    let id = (request.content.userInfo["taskID"] as? String).flatMap(UUID.init(uuidString:))
+                    return !enabled || id.map { !taskIDs.contains($0) } == true
+                }
+                return !enabled && request.identifier.hasPrefix("pacevyn-")
+            }
+            center.removePendingNotificationRequests(withIdentifiers: obsolete.map(\.identifier))
+            let delivered = await center.deliveredNotifications()
+            guard !Task.isCancelled else { return }
+            center.removeDeliveredNotifications(withIdentifiers: delivered.filter { notification in
+                let id = (notification.request.content.userInfo["taskID"] as? String).flatMap(UUID.init(uuidString:))
+                return id.map { !taskIDs.contains($0) } == true
+            }.map { $0.request.identifier })
             scheduledCount = 0
             guard enabled && allowed else { return }
             for block in candidates.sorted(by: { $0.start < $1.start }).prefix(60) {
                 guard !Task.isCancelled else { return }
                 if isQuiet(block.start) { continue }
                 do {
-                    try await schedule(id: "pacevyn-\(block.taskId)", taskID: block.taskId, at: block.start)
-                    guard !Task.isCancelled else { return }
+                    try await schedule(id: "pacevyn-start-\(block.taskId)", taskID: block.taskId, at: block.start)
+                    if Task.isCancelled {
+                        center.removePendingNotificationRequests(withIdentifiers: ["pacevyn-start-\(block.taskId)"])
+                        return
+                    }
                     scheduledCount += 1
                 } catch { feedback = "Some reminders couldn't be scheduled. Reopen the app to try again." }
             }

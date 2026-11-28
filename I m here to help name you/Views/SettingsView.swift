@@ -63,7 +63,7 @@ struct SettingsView: View {
     }
     private func export() {
         do { document = try store.backup(); exporting = true }
-        catch { feedback = "Couldn't prepare your backup. Your local data is safe." }
+        catch { feedback = (error as? PlannerFailure)?.message ?? "Couldn't prepare your backup. Your local data is safe." }
     }
     private func prepareImport(_ result: Result<URL, Error>) {
         do { imported = try PlannerBackup.read(result.get()); confirmImport = true }
