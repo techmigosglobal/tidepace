@@ -25,5 +25,6 @@ Pacevyn (formerly FlowDay) is an iPhone daily planner for a calm, low-setup capt
 - Imported calendars, routines, billing, account/sync, widgets and AI remain outside this release. Public name searches do not prove global availability or reserve a name.
 - Use absolute Dates and calendar-aware day boundaries; don't assume a day is 24 hours. Time-zone changes preserve actual block times and invalidate old proposals. Rounding must not jump backwards in repeated hours.
 - Never silently add sample content or replace undecodable persistence/undo data.
-- Local notification reconciliation must serialize async operations and keep live snoozes out of the task-start cleanup namespace. Cancel pending/delivered notifications for completed or deleted tasks.
+- Local notification reconciliation, test reminders and background snoozes share a serialized queue. Snoozes carry original start/end times and are retired when a task is completed, deleted, deferred, unscheduled or moved. Cleanup invalidates in-flight additions. Hydrate reminder placement snapshots when opening the repository, including background launches.
+- Separate a failed save from a failed post-save refresh: never invite duplicate retries for a change already committed. Fetch display snapshots atomically; if refresh fails, suspend further edits and reminders until the store can be reopened.
 - Pure scheduling/capture/value models are shared by the app and a dependency-free Swift package test target. SwiftData and notification delivery require simulator/device checks rather than Linux tests.
