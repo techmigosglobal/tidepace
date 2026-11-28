@@ -1,0 +1,246 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		514A9123367006A59279C222 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 017A2E14C58C88E25FD428DE /* LaunchScreen.storyboard */; };
+		E18E68BA31DEE4141909DAB3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B4AB038A04704F9F940F9550 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		12FB1CFADA3D6E66AA185E31 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9B1BE84E1FF542BB35EE9840 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		B4AB038A04704F9F940F9550 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CC4A275D9FFFAFFA4525A898 /* I m here to help name you.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "I m here to help name you.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		399FD959A1B3C80C3DBDBE86 /* I m here to help name you */ = {
+			isa = PBXGroup;
+			children = (
+				B4AB038A04704F9F940F9550 /* Assets.xcassets */,
+				12FB1CFADA3D6E66AA185E31 /* Info.plist */,
+				017A2E14C58C88E25FD428DE /* LaunchScreen.storyboard */,
+			);
+			path = "I m here to help name you";
+			sourceTree = "<group>";
+		};
+		9AAC965BED7CA29AA74FE027 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CC4A275D9FFFAFFA4525A898 /* I m here to help name you.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C989C9486CA40B1C49005C3A = {
+			isa = PBXGroup;
+			children = (
+				399FD959A1B3C80C3DBDBE86 /* I m here to help name you */,
+				9AAC965BED7CA29AA74FE027 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C3C47A714BC4278B27496F95 /* I m here to help name you */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CF80A674DC1F1711D19D4FC5 /* Build configuration list for PBXNativeTarget "I m here to help name you" */;
+			buildPhases = (
+				D399BE964D1404F532C8F0E3 /* Sources */,
+				CAEF471D02FAE7E7A8A796A5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "I m here to help name you";
+			packageProductDependencies = (
+			);
+			productName = "I m here to help name you";
+			productReference = CC4A275D9FFFAFFA4525A898 /* I m here to help name you.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4ACCF81A45319D450C5BC094 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = B4085E82940EF9F6DF6E9F0D /* Build configuration list for PBXProject "I m here to help name you" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C989C9486CA40B1C49005C3A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9AAC965BED7CA29AA74FE027 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C3C47A714BC4278B27496F95 /* I m here to help name you */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CAEF471D02FAE7E7A8A796A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E18E68BA31DEE4141909DAB3 /* Assets.xcassets in Resources */,
+				514A9123367006A59279C222 /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D399BE964D1404F532C8F0E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		017A2E14C58C88E25FD428DE /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9B1BE84E1FF542BB35EE9840 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0A284B097A25708F46F3346C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "I m here to help name you/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.superapp.imheretohelpnameyou379147;
+			};
+			name = Debug;
+		};
+		62BCF720AABBAD9EB4D3A591 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "I m here to help name you";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A5EEE2CAED49B194F22FA15C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "I m here to help name you/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.superapp.imheretohelpnameyou379147;
+			};
+			name = Release;
+		};
+		C67A034BD8E8A7F71FFC707F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "I m here to help name you";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B4085E82940EF9F6DF6E9F0D /* Build configuration list for PBXProject "I m here to help name you" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				62BCF720AABBAD9EB4D3A591 /* Debug */,
+				C67A034BD8E8A7F71FFC707F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CF80A674DC1F1711D19D4FC5 /* Build configuration list for PBXNativeTarget "I m here to help name you" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A284B097A25708F46F3346C /* Debug */,
+				A5EEE2CAED49B194F22FA15C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4ACCF81A45319D450C5BC094 /* Project object */;
+}
