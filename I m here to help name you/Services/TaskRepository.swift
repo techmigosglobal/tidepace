@@ -30,13 +30,19 @@ struct PlannerFailure: LocalizedError {
             context.insert(prefs); try context.save()
         }
         try reload()
+        ReminderManager.shared.sync(tasks: tasks.map(\.value), blocks: blocks.map(\.value))
     }
 
     func reload() throws {
-        tasks = try context.fetch(FetchDescriptor<PlannerTask>()).sorted { $0.createdAt < $1.createdAt }
-        blocks = try context.fetch(FetchDescriptor<TaskBlock>()).sorted { $0.start < $1.start }
-        constraints = try constraintStore.fetch()
-        snapshots = try context.fetch(FetchDescriptor<ScheduleSnapshot>())
+        let savedTasks = try context.fetch(FetchDescriptor<PlannerTask>()).sorted { $0.createdAt < $1.createdAt }
+        let savedBlocks = try context.fetch(FetchDescriptor<TaskBlock>()).sorted { $0.start < $1.start }
+        let savedConstraints = try constraintStore.fetch()
+        let savedSnapshots = try context.fetch(FetchDescriptor<ScheduleSnapshot>())
+        tasks = savedTasks
+        blocks = savedBlocks
+        constraints = savedConstraints
+        snapshots = savedSnapshots
+        storageError = nil
     }
     func task(_ id: UUID) -> PlannerTask? { tasks.first { $0.id == id } }
     func block(_ id: UUID) -> TaskBlock? { blocks.first { $0.taskId == id } }
@@ -68,17 +74,28 @@ struct PlannerFailure: LocalizedError {
     }
 
     @discardableResult func perform(_ work: () throws -> Void) -> Bool {
+        guard storageError == nil else {
+            message = "Please reopen Pacevyn before making more changes. Your saved data has not been replaced."
+            return false
+        }
         do {
             try work(); preferences.revision += 1
-            try context.save(); try reload()
-            ReminderManager.shared.sync(tasks: tasks.map(\.value), blocks: blocks.map(\.value))
-            return true
+            try context.save()
         } catch {
             context.rollback()
             do { try reload() } catch { storageError = "Pacevyn couldn't read your saved plan. Your data has not been replaced." }
             message = (error as? PlannerFailure)?.message ?? "Couldn't save this change. Your previous plan is safe. Please try again."
             return false
         }
+        do {
+            try reload()
+            ReminderManager.shared.sync(tasks: tasks.map(\.value), blocks: blocks.map(\.value))
+        } catch {
+            ReminderManager.shared.clearAll()
+            storageError = "Your change was saved, but Pacevyn couldn't refresh your plan. Reopen the app before making more changes."
+            message = storageError
+        }
+        return true
     }
 
     func capture(_ draft: TaskDraft, important: Bool, energy: String) -> Bool {
