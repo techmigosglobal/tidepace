@@ -70,10 +70,12 @@ struct PlannerFailure: LocalizedError {
     @discardableResult func perform(_ work: () throws -> Void) -> Bool {
         do {
             try work(); preferences.revision += 1
-            try context.save(); try reload(); return true
+            try context.save(); try reload()
+            ReminderManager.shared.sync(tasks: tasks.map(\.value), blocks: blocks.map(\.value))
+            return true
         } catch {
             context.rollback()
-            do { try reload() } catch { storageError = "FlowDay couldn't read your saved plan. Your data has not been replaced." }
+            do { try reload() } catch { storageError = "Pacevyn couldn't read your saved plan. Your data has not been replaced." }
             message = (error as? PlannerFailure)?.message ?? "Couldn't save this change. Your previous plan is safe. Please try again."
             return false
         }
@@ -111,7 +113,9 @@ struct PlannerFailure: LocalizedError {
         return perform {
             if existing != updated {
                 try HistoryUndo.record([ProposalChange(taskId: task.id, title: title, from: existing,
-                    to: updated, explanation: "Manual placement")], in: context, version: preferences.revision + 1)
+                    to: updated, explanation: "Manual placement", availabilityFrom: task.availableOn,
+                    availabilityTo: updated.map { time.calendar.startOfDay(for: $0.start) } ?? task.availableOn)],
+                    in: context, version: preferences.revision + 1)
                 replaceBlock(task.id, with: updated)
             }
             task.title = title.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -126,14 +130,32 @@ struct PlannerFailure: LocalizedError {
         _ = perform { block.locked.toggle() }
     }
     func deferTask(_ task: PlannerTask) -> Bool {
+        guard !task.completed else { message = "Mark this task unfinished before deferring it."; return false }
         if block(task.id)?.locked == true { message = "Unlock this task before deferring it."; return false }
         return perform {
-            let base = max(Date(), task.availableOn)
-            task.availableOn = time.nextDay(base)
+            let base = max(Date(), max(task.availableOn, block(task.id)?.start ?? .distantPast))
+            let next = time.nextDay(base)
+            try HistoryUndo.record([ProposalChange(taskId: task.id, title: task.title,
+                from: block(task.id)?.value, to: nil, explanation: "Deferred to another day",
+                availabilityFrom: task.availableOn, availabilityTo: next)],
+                in: context, version: preferences.revision + 1)
+            task.availableOn = next
             replaceBlock(task.id, with: nil)
         }
     }
-    func bringToToday(_ task: PlannerTask) { _ = perform { task.availableOn = time.calendar.startOfDay(for: Date()) } }
+    @discardableResult func bringToToday(_ task: PlannerTask) -> Bool {
+        guard !task.completed else { message = "Mark this task unfinished first."; return false }
+        if block(task.id)?.locked == true { message = "Unlock this task before bringing it to Today."; return false }
+        return perform {
+            let today = time.calendar.startOfDay(for: Date())
+            try HistoryUndo.record([ProposalChange(taskId: task.id, title: task.title,
+                from: block(task.id)?.value, to: nil, explanation: "Returned to Today's queue",
+                availabilityFrom: task.availableOn, availabilityTo: today)],
+                in: context, version: preferences.revision + 1)
+            replaceBlock(task.id, with: nil)
+            task.availableOn = today
+        }
+    }
     func deleteTask(_ task: PlannerTask) -> Bool {
         perform { replaceBlock(task.id, with: nil); context.delete(task) }
     }
@@ -158,7 +180,8 @@ struct PlannerFailure: LocalizedError {
     }
 
     func applyProposal(_ proposal: ScheduleProposal, acceptedChanges: [ProposalChange]) -> Bool {
-        perform {
+        let meaningful = acceptedChanges.filter { $0.from != $0.to }
+        return perform {
             guard proposal.inputVersion == preferences.revision,
                   proposal.timeZoneID == TimeZone.current.identifier else {
                 throw PlannerFailure(message: "Your day changed while this review was open. Cancel and tap Replan for a fresh suggestion.")
@@ -166,12 +189,12 @@ struct PlannerFailure: LocalizedError {
             guard let saved = try context.fetch(FetchDescriptor<ReplanProposal>()).first(where: { $0.id == proposal.id }),
                   !saved.applied else { throw PlannerFailure(message: "This proposal is no longer available. Tap Replan again.") }
             let original = try PlannerCodec.decode(ScheduleProposal.self, from: saved.payload)
-            guard !acceptedChanges.isEmpty else { throw PlannerFailure(message: "Choose at least one change to apply, or cancel to keep your plan.") }
-            let selectedIDs = Set(acceptedChanges.map(\.taskId))
-            guard selectedIDs.count == acceptedChanges.count else { throw PlannerFailure(message: "Each task can only have one placement.") }
+            guard !meaningful.isEmpty else { throw PlannerFailure(message: "Choose at least one new placement, or cancel to keep your plan.") }
+            let selectedIDs = Set(meaningful.map(\.taskId))
+            guard selectedIDs.count == meaningful.count else { throw PlannerFailure(message: "Each task can only have one placement.") }
             let retained = blocks.map(\.value).filter { !selectedIDs.contains($0.taskId) }
-            let combined = retained + acceptedChanges.compactMap(\.to)
-            for change in acceptedChanges {
+            let combined = retained + meaningful.compactMap(\.to)
+            for change in meaningful {
                 guard let item = task(change.taskId), !item.completed,
                       let expected = original.changes.first(where: { $0.taskId == change.taskId }),
                       expected.from == change.from, block(change.taskId)?.value == change.from,
@@ -187,8 +210,17 @@ struct PlannerFailure: LocalizedError {
                     }
                 }
             }
-            try HistoryUndo.record(acceptedChanges, in: context, version: preferences.revision + 1)
-            for change in acceptedChanges { replaceBlock(change.taskId, with: change.to) }
+            let deltas = meaningful.map { change -> ProposalChange in
+                var result = change
+                result.availabilityFrom = task(change.taskId)?.availableOn
+                result.availabilityTo = change.to.map { time.calendar.startOfDay(for: $0.start) } ?? result.availabilityFrom
+                return result
+            }
+            try HistoryUndo.record(deltas, in: context, version: preferences.revision + 1)
+            for change in deltas {
+                replaceBlock(change.taskId, with: change.to)
+                if let available = change.availabilityTo { task(change.taskId)?.availableOn = available }
+            }
             saved.applied = true
         }
     }
@@ -201,10 +233,11 @@ struct PlannerFailure: LocalizedError {
             let deltas = try PlannerCodec.decode([ProposalChange].self, from: snapshot.payload)
             let safe = deltas.filter { change in
                 guard let item = task(change.taskId), !item.completed,
-                      block(change.taskId)?.value == change.to else { return false }
+                      block(change.taskId)?.value == change.to,
+                      change.availabilityTo == nil || item.availableOn == change.availabilityTo else { return false }
                 if let from = change.from {
                     let duration = Int(from.end.timeIntervalSince(from.start) / 60)
-                    return duration == item.durationMin && item.availableOn <= from.start
+                    return duration == item.durationMin && (change.availabilityFrom ?? item.availableOn) <= from.start
                 }
                 return true
             }
@@ -220,7 +253,10 @@ struct PlannerFailure: LocalizedError {
                     }
                 }
             }
-            for change in safe { replaceBlock(change.taskId, with: change.from) }
+            for change in safe {
+                replaceBlock(change.taskId, with: change.from)
+                if let available = change.availabilityFrom { task(change.taskId)?.availableOn = available }
+            }
             context.delete(snapshot)
         }
     }

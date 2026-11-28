@@ -12,6 +12,7 @@ struct DayTimeline: View {
     let store: TaskRepository
     let editTask: (PlannerTask) -> Void
     let editCommitment: (TimeConstraint) -> Void
+    @State private var chosenGap: TimelineEntry?
     private var entries: [TimelineEntry] {
         var items = store.todayBlocks.compactMap { block -> TimelineEntry? in
             guard let task = store.task(block.taskId) else { return nil }
@@ -41,7 +42,7 @@ struct DayTimeline: View {
                 Label("Some blocks overlap. Tap a block to adjust it.", systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(FlowTheme.amber)
             }
-        }
+        }.sheet(item: $chosenGap) { gap in OpenSpaceSheet(store: store, start: gap.start, end: gap.end) }
     }
     private func timelineRow(_ entry: TimelineEntry) -> some View {
         HStack(alignment: .top, spacing: 12) {
@@ -89,17 +90,19 @@ struct DayTimeline: View {
         }.buttonStyle(.plain).accessibilityHint("Edit this protected commitment")
     }
     private func gapCard(_ entry: TimelineEntry) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: "wind").foregroundStyle(FlowTheme.secondary)
-            VStack(alignment: .leading, spacing: 5) {
-                Text("Open space").font(.subheadline.weight(.medium)).foregroundStyle(FlowTheme.ink)
-                Text("\(Int(entry.end.timeIntervalSince(entry.start) / 60)) min · Leave room for life")
-                    .font(.caption).foregroundStyle(FlowTheme.secondary)
-            }
-            Spacer(minLength: 0)
-        }.padding(17).frame(maxWidth: .infinity, alignment: .leading)
-            .overlay { RoundedRectangle(cornerRadius: 20).stroke(FlowTheme.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])) }
-            .accessibilityElement(children: .combine)
+        Button { chosenGap = entry } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "wind").foregroundStyle(FlowTheme.secondary)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Open space").font(.subheadline.weight(.medium)).foregroundStyle(FlowTheme.ink)
+                    Text("\(Int(entry.end.timeIntervalSince(entry.start) / 60)) min · Tap to make room")
+                        .font(.caption).foregroundStyle(FlowTheme.secondary)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "plus").foregroundStyle(FlowTheme.ink)
+            }.padding(17).frame(maxWidth: .infinity, alignment: .leading)
+                .overlay { RoundedRectangle(cornerRadius: 20).stroke(FlowTheme.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])) }
+        }.buttonStyle(.plain).accessibilityHint("Choose an unscheduled task for this gap")
     }
 }
 
@@ -110,8 +113,8 @@ struct QueueRow: View {
     var body: some View {
         HStack(spacing: 8) {
             Button { store.toggleComplete(task) } label: {
-                Image(systemName: "circle").font(.title2).frame(width: 40, height: 44)
-            }.accessibilityLabel("Complete \(task.title)")
+                Image(systemName: task.completed ? "checkmark.circle.fill" : "circle").font(.title2).frame(width: 40, height: 44)
+            }.accessibilityLabel("\(task.completed ? "Mark unfinished" : "Complete") \(task.title)")
             Button(action: edit) {
                 VStack(alignment: .leading, spacing: 7) {
                     Text(task.title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
@@ -144,7 +147,7 @@ struct TaskActions: View {
                 if let block = store.block(task.id) {
                     Button(block.locked ? "Unlock" : "Lock in place", systemImage: block.locked ? "lock.open" : "lock") { store.toggleLock(task) }
                 }
-                if task.availableOn >= store.time.day(Date()).end {
+                if task.availableOn >= store.time.day(Date()).end || (store.block(task.id)?.start ?? .distantPast) >= store.time.day(Date()).end {
                     Button("Bring to Today", systemImage: "sun.max") { store.bringToToday(task) }
                 } else {
                     Button("Defer to tomorrow", systemImage: "arrow.turn.up.right") { _ = store.deferTask(task) }

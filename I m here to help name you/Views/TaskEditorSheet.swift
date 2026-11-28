@@ -82,10 +82,10 @@ struct TaskEditorSheet: View {
                     Button("Unlock to move or resize") { store.toggleLock(task); locked = false }
                 } else { Toggle("Lock in place", isOn: $locked) }
             }
-            if task.availableOn >= store.time.day(Date()).end {
+            if task.availableOn >= store.time.day(Date()).end || (store.block(task.id)?.start ?? .distantPast) >= store.time.day(Date()).end {
                 Label("Deferred until \(store.time.label(task.availableOn))", systemImage: "arrow.turn.up.right")
                     .font(.subheadline)
-                Button("Bring back to Today") { store.bringToToday(task); dismiss() }
+                Button("Bring back to Today") { if store.bringToToday(task) { dismiss() } }
             }
         } header: { Text("Your choice of time") }
         footer: { Text("Placements must fit your planning hours and leave other tasks and commitments untouched. Tap Replan for a suggested fit.") }

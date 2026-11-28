@@ -34,6 +34,8 @@ dist/
 web-build/
 
 # Misc
+.build/
+.swiftpm/
 *.log
 .env
 .env.local

@@ -40,6 +40,10 @@ struct TodayView: View {
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) { actionBar }
             .sheet(item: $sheet) { route in destination(route) }
+            .onChange(of: ReminderManager.shared.openedTaskID) { _, id in
+                if let id, let task = store.task(id) { sheet = .task(task) }
+                ReminderManager.shared.openedTaskID = nil
+            }
             .alert("Let's adjust that", isPresented: Binding(
                 get: { sheet == nil && store.message != nil },
                 set: { if !$0 { store.message = nil } })) {
@@ -63,7 +67,7 @@ struct TodayView: View {
         ToolbarItem(placement: .topBarLeading) {
             HStack(spacing: 7) {
                 Image(systemName: "sun.horizon.fill").foregroundStyle(FlowTheme.ink)
-                Text("FlowDay").font(.headline).foregroundStyle(FlowTheme.ink)
+                Text("Pacevyn").font(.headline).foregroundStyle(FlowTheme.ink)
             }.accessibilityElement(children: .combine)
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -172,10 +176,12 @@ struct TodayView: View {
         }.flowCard()
     }
     private var privacyFooter: some View {
-        HStack(spacing: 6) {
-            Image(systemName: "iphone.gen3").accessibilityHidden(true)
-            Text("Just you and your day. Saved on this iPhone.")
-        }.font(.caption).foregroundStyle(FlowTheme.secondary).frame(maxWidth: .infinity)
+        NavigationLink { PrivacyPolicyView() } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "iphone.gen3").accessibilityHidden(true)
+                Text("Just you and your day. Privacy policy.")
+            }.font(.caption).foregroundStyle(FlowTheme.secondary).frame(maxWidth: .infinity)
+        }
     }
     @ViewBuilder private func destination(_ route: TodaySheet) -> some View {
         switch route {

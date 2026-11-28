@@ -20,7 +20,7 @@ struct ReplanReviewSheet: View {
                     if changes.isEmpty { noChanges }
                     ForEach(changes) { change in changeCard(change) }
                     if !proposal.issues.isEmpty { issues }
-                    Text("Nothing moves until you approve. You can undo the last accepted schedule change, even after reopening FlowDay.")
+                    Text("Nothing moves until you approve. You can undo the last accepted schedule change, even after reopening Pacevyn.")
                         .font(.caption).foregroundStyle(FlowTheme.secondary)
                 }.padding(22)
             }
@@ -80,6 +80,7 @@ struct ReplanReviewSheet: View {
                 Button("Keep in queue") {
                     if let index = changes.firstIndex(where: { $0.id == change.id }) {
                         changes[index].to = nil; changes[index].explanation = "You chose to keep this task unscheduled."
+                        if change.from == nil { selected.remove(change.id) }
                     }
                 }
             }
