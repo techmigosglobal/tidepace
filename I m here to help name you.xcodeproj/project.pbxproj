@@ -7,8 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		069F9BB6F1DF58AD97EFD232 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BADC0714B59F66E7A00A73 /* SplashView.swift */; };
 		0CD5C6980FFCE99F5FCE92E6 /* OpenSpaceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 407E69FFE7FADC2134C394BB /* OpenSpaceSheet.swift */; };
 		16DFFC4F6B62E82AD3BD3384 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B6AC6CBAEAB44BACBBF8BF18 /* PrivacyInfo.xcprivacy */; };
+		22328923C4C4E9AFC385C30C /* PacevynAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B2382A823C240795918A757 /* PacevynAppTests.swift */; };
 		24D58FE2E77F8397CE2F07DC /* PlannerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B3B93C1909D2695BE13919 /* PlannerModels.swift */; };
 		2AE2056159AFD2E0D82C2CAE /* CommitmentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E4C21B48FF366F66AAE2731 /* CommitmentSheet.swift */; };
 		2E6EDD0A6A5E51E2B1D7906B /* PlannerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B833ADA98447385974C050A /* PlannerRootView.swift */; };
@@ -35,9 +37,17 @@
 		EB003F8C5A1FC8317F0F3EFC /* DayTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 871719AD4E977F40C110B850 /* DayTime.swift */; };
 		EC0193C5FCD10963C9D3996E /* SchedulingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64B8E5AFAC1E85DEC7690830 /* SchedulingEngine.swift */; };
 		F7F3B1B3D7C89D956C9D6051 /* TaskRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4406CAE519CAF64C913E8D87 /* TaskRepository.swift */; };
-		A1B2C3D4E5F6012345678901 /* PacevynAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6012345678902 /* PacevynAppTests.swift */; };
-		B1B2C3D4E5F6012345678901 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B2C3D4E5F6012345678902 /* SplashView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		178FCFDB31B77C653CD4071F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4ACCF81A45319D450C5BC094 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C3C47A714BC4278B27496F95;
+			remoteInfo = "I m here to help name you";
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		09A041614CD64A73B735230C /* FlowTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowTheme.swift; sourceTree = "<group>"; };
@@ -46,12 +56,14 @@
 		16F68DF40569001A373170FB /* TaskEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditorSheet.swift; sourceTree = "<group>"; };
 		2A0AB117B714B2B16EBD2C80 /* DaySettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySettingsSheet.swift; sourceTree = "<group>"; };
 		2DB89A65D16C20774813010D /* TaskLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskLibraryView.swift; sourceTree = "<group>"; };
+		32BADC0714B59F66E7A00A73 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 		3A9B3A2760BDB3E8BECCBD9B /* ReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderManager.swift; sourceTree = "<group>"; };
 		3CC6365AADD0EF6A6CB021A3 /* CaptureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSheet.swift; sourceTree = "<group>"; };
 		407E69FFE7FADC2134C394BB /* OpenSpaceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenSpaceSheet.swift; sourceTree = "<group>"; };
 		4406CAE519CAF64C913E8D87 /* TaskRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRepository.swift; sourceTree = "<group>"; };
 		4724716B734C4EA542461341 /* PlannerValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerValues.swift; sourceTree = "<group>"; };
 		56D006A5BBAB5FE45CDF6C86 /* HistoryUndo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryUndo.swift; sourceTree = "<group>"; };
+		5B2382A823C240795918A757 /* PacevynAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacevynAppTests.swift; sourceTree = "<group>"; };
 		64B8E5AFAC1E85DEC7690830 /* SchedulingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingEngine.swift; sourceTree = "<group>"; };
 		6B955D9F8359CCEF96532D32 /* FlowDayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowDayApp.swift; sourceTree = "<group>"; };
 		7C4A02E1A48470F176E80DA0 /* DayOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOverview.swift; sourceTree = "<group>"; };
@@ -69,10 +81,8 @@
 		CC4A275D9FFFAFFA4525A898 /* I m here to help name you.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "I m here to help name you.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE06476D9D79921E0A60F338 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
 		CEFD25EAEA25FE781772179A /* ReplanReviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplanReviewSheet.swift; sourceTree = "<group>"; };
+		E0DCFCE4F29A27087ADAE080 /* PacevynTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PacevynTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E966A6E06097C07AD6289AC7 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6012345678902 /* PacevynAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacevynAppTests.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F6012345678903 /* PacevynTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PacevynTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		B1B2C3D4E5F6012345678902 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -90,7 +100,7 @@
 				CE06476D9D79921E0A60F338 /* PrivacyPolicyView.swift */,
 				CEFD25EAEA25FE781772179A /* ReplanReviewSheet.swift */,
 				B36834CFDB80DA5251A40A17 /* SettingsView.swift */,
-				B1B2C3D4E5F6012345678902 /* SplashView.swift */,
+				32BADC0714B59F66E7A00A73 /* SplashView.swift */,
 				16F68DF40569001A373170FB /* TaskEditorSheet.swift */,
 				2DB89A65D16C20774813010D /* TaskLibraryView.swift */,
 				E966A6E06097C07AD6289AC7 /* TodayView.swift */,
@@ -126,17 +136,9 @@
 			isa = PBXGroup;
 			children = (
 				CC4A275D9FFFAFFA4525A898 /* I m here to help name you.app */,
-				A1B2C3D4E5F6012345678903 /* PacevynTests.xctest */,
+				E0DCFCE4F29A27087ADAE080 /* PacevynTests.xctest */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		A1B2C3D4E5F6012345678904 /* PacevynTests */ = {
-			isa = PBXGroup;
-			children = (
-				A1B2C3D4E5F6012345678902 /* PacevynAppTests.swift */,
-			);
-			path = PacevynTests;
 			sourceTree = "<group>";
 		};
 		AAFDADE2DBB8DBA0361F917C /* Services */ = {
@@ -158,32 +160,40 @@
 			isa = PBXGroup;
 			children = (
 				399FD959A1B3C80C3DBDBE86 /* I m here to help name you */,
-				A1B2C3D4E5F6012345678904 /* PacevynTests */,
+				DC81CEA96B5C1C5DA9BD3F02 /* PacevynTests */,
 				9AAC965BED7CA29AA74FE027 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
+		DC81CEA96B5C1C5DA9BD3F02 /* PacevynTests */ = {
+			isa = PBXGroup;
+			children = (
+				5B2382A823C240795918A757 /* PacevynAppTests.swift */,
+			);
+			path = PacevynTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
-/* Begin PBXContainerItemProxy section */
-		A1B2C3D4E5F6012345678905 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 4ACCF81A45319D450C5BC094 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = C3C47A714BC4278B27496F95;
-			remoteInfo = "I m here to help name you";
-		};
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXTargetDependency section */
-		A1B2C3D4E5F6012345678906 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = C3C47A714BC4278B27496F95 /* I m here to help name you */;
-			targetProxy = A1B2C3D4E5F6012345678905 /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin PBXNativeTarget section */
+		927F2144F72E24CFF5222772 /* PacevynTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7F2EC1BCB90032BCB3DDC878 /* Build configuration list for PBXNativeTarget "PacevynTests" */;
+			buildPhases = (
+				49DF6900075D87C1D8D9E6A3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E86B96C4A01E71392572DEE2 /* PBXTargetDependency */,
+			);
+			name = PacevynTests;
+			packageProductDependencies = (
+			);
+			productName = PacevynTests;
+			productReference = E0DCFCE4F29A27087ADAE080 /* PacevynTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		C3C47A714BC4278B27496F95 /* I m here to help name you */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CF80A674DC1F1711D19D4FC5 /* Build configuration list for PBXNativeTarget "I m here to help name you" */;
@@ -201,22 +211,6 @@
 			productName = "I m here to help name you";
 			productReference = CC4A275D9FFFAFFA4525A898 /* I m here to help name you.app */;
 			productType = "com.apple.product-type.application";
-		};
-		A1B2C3D4E5F6012345678907 /* PacevynTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = A1B2C3D4E5F6012345678908 /* Build configuration list for PBXNativeTarget "PacevynTests" */;
-			buildPhases = (
-				A1B2C3D4E5F6012345678909 /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				A1B2C3D4E5F6012345678906 /* PBXTargetDependency */,
-			);
-			name = PacevynTests;
-			productName = PacevynTests;
-			productReference = A1B2C3D4E5F6012345678903 /* PacevynTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -244,7 +238,7 @@
 			projectRoot = "";
 			targets = (
 				C3C47A714BC4278B27496F95 /* I m here to help name you */,
-				A1B2C3D4E5F6012345678907 /* PacevynTests */,
+				927F2144F72E24CFF5222772 /* PacevynTests */,
 			);
 		};
 /* End PBXProject section */
@@ -263,6 +257,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		49DF6900075D87C1D8D9E6A3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				22328923C4C4E9AFC385C30C /* PacevynAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D399BE964D1404F532C8F0E3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -288,7 +290,7 @@
 				390EFD557F69F670C37C53A3 /* ReplanReviewSheet.swift in Sources */,
 				EC0193C5FCD10963C9D3996E /* SchedulingEngine.swift in Sources */,
 				8747A8AD20D48F222FDCB7E1 /* SettingsView.swift in Sources */,
-				B1B2C3D4E5F6012345678901 /* SplashView.swift in Sources */,
+				069F9BB6F1DF58AD97EFD232 /* SplashView.swift in Sources */,
 				2F71A1CDA8400F1AB2D9FB79 /* TaskEditorSheet.swift in Sources */,
 				B396A66D4E4533BEA2DDF285 /* TaskLibraryView.swift in Sources */,
 				F7F3B1B3D7C89D956C9D6051 /* TaskRepository.swift in Sources */,
@@ -296,15 +298,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		A1B2C3D4E5F6012345678909 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A1B2C3D4E5F6012345678901 /* PacevynAppTests.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E86B96C4A01E71392572DEE2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C3C47A714BC4278B27496F95 /* I m here to help name you */;
+			targetProxy = 178FCFDB31B77C653CD4071F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		017A2E14C58C88E25FD428DE /* LaunchScreen.storyboard */ = {
@@ -409,33 +411,38 @@
 			};
 			name = Release;
 		};
-		A1B2C3D4E5F601234567890A /* Debug */ = {
+		E709C30390AE4243A7A9EA2C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.techmigos.tidespace.tests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/I m here to help name you.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/I m here to help name you";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/I m here to help name you.app/I m here to help name you";
 			};
 			name = Debug;
 		};
-		A1B2C3D4E5F601234567890B /* Release */ = {
+		F347FE4D357E87ACFD287024 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.techmigos.tidespace.tests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/I m here to help name you.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/I m here to help name you";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/I m here to help name you.app/I m here to help name you";
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		7F2EC1BCB90032BCB3DDC878 /* Build configuration list for PBXNativeTarget "PacevynTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E709C30390AE4243A7A9EA2C /* Debug */,
+				F347FE4D357E87ACFD287024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		B4085E82940EF9F6DF6E9F0D /* Build configuration list for PBXProject "I m here to help name you" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -450,15 +457,6 @@
 			buildConfigurations = (
 				0A284B097A25708F46F3346C /* Debug */,
 				A5EEE2CAED49B194F22FA15C /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		A1B2C3D4E5F6012345678908 /* Build configuration list for PBXNativeTarget "PacevynTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				A1B2C3D4E5F601234567890A /* Debug */,
-				A1B2C3D4E5F601234567890B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

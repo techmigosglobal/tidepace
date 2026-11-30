@@ -21,6 +21,20 @@
                ReferencedContainer = "container:I m here to help name you.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "927F2144F72E24CFF5222772"
+               BuildableName = "PacevynTests.xctest"
+               BlueprintName = "PacevynTests"
+               ReferencedContainer = "container:I m here to help name you.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -40,16 +54,19 @@
       </MacroExpansion>
       <Testables>
          <TestableReference
-            skipped = "NO">
+            skipped = "NO"
+            parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A1B2C3D4E5F6012345678907"
+               BlueprintIdentifier = "927F2144F72E24CFF5222772"
                BuildableName = "PacevynTests.xctest"
                BlueprintName = "PacevynTests"
                ReferencedContainer = "container:I m here to help name you.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
+      <CommandLineArguments>
+      </CommandLineArguments>
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
