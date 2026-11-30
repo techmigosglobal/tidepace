@@ -9,30 +9,30 @@
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "C3C47A714BC4278B27496F95"
-               BuildableName = "I m here to help name you.app"
-               BlueprintName = "I m here to help name you"
-               ReferencedContainer = "container:I m here to help name you.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
             buildForRunning = "NO"
             buildForProfiling = "NO"
             buildForArchiving = "NO"
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "927F2144F72E24CFF5222772"
+               BlueprintIdentifier = "57DB1595B57439F57819A025"
                BuildableName = "PacevynTests.xctest"
                BlueprintName = "PacevynTests"
-               ReferencedContainer = "container:I m here to help name you.xcodeproj">
+               ReferencedContainer = "container:TideSpace.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "9205EDB753E5AF1A6BAEA354"
+               BuildableName = "TideSpace.app"
+               BlueprintName = "TideSpace"
+               ReferencedContainer = "container:TideSpace.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -46,10 +46,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C3C47A714BC4278B27496F95"
-            BuildableName = "I m here to help name you.app"
-            BlueprintName = "I m here to help name you"
-            ReferencedContainer = "container:I m here to help name you.xcodeproj">
+            BlueprintIdentifier = "9205EDB753E5AF1A6BAEA354"
+            BuildableName = "TideSpace.app"
+            BlueprintName = "TideSpace"
+            ReferencedContainer = "container:TideSpace.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -58,10 +58,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "927F2144F72E24CFF5222772"
+               BlueprintIdentifier = "57DB1595B57439F57819A025"
                BuildableName = "PacevynTests.xctest"
                BlueprintName = "PacevynTests"
-               ReferencedContainer = "container:I m here to help name you.xcodeproj">
+               ReferencedContainer = "container:TideSpace.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -82,10 +82,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C3C47A714BC4278B27496F95"
-            BuildableName = "I m here to help name you.app"
-            BlueprintName = "I m here to help name you"
-            ReferencedContainer = "container:I m here to help name you.xcodeproj">
+            BlueprintIdentifier = "9205EDB753E5AF1A6BAEA354"
+            BuildableName = "TideSpace.app"
+            BlueprintName = "TideSpace"
+            ReferencedContainer = "container:TideSpace.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <CommandLineArguments>
@@ -101,10 +101,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "C3C47A714BC4278B27496F95"
-            BuildableName = "I m here to help name you.app"
-            BlueprintName = "I m here to help name you"
-            ReferencedContainer = "container:I m here to help name you.xcodeproj">
+            BlueprintIdentifier = "9205EDB753E5AF1A6BAEA354"
+            BuildableName = "TideSpace.app"
+            BlueprintName = "TideSpace"
+            ReferencedContainer = "container:TideSpace.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

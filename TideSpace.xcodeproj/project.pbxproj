@@ -1,0 +1,467 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		042B8AE7D9D5D1E31317E9BC /* CaptureParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C10BB6AA98E27654CBC310 /* CaptureParser.swift */; };
+		19E6B6C9213570A8AB747D2C /* PlannerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F16AB0497FD68013F63495 /* PlannerRootView.swift */; };
+		1E56E4DD6C3679ACFB9D4954 /* ReminderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2CE7BBFFBF814C21F711974 /* ReminderManager.swift */; };
+		23855AEA1372FD167FF2AFDD /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6B350D9AD9E460BE62377A5 /* SplashView.swift */; };
+		27A3988CC311B2BE6070913B /* OpenSpaceSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB79A1DBC36F7A4C60221829 /* OpenSpaceSheet.swift */; };
+		2FD052C44EEEA3258E47DDC7 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 908F6CE1ECA7D67D6EF0909B /* TodayView.swift */; };
+		38DBA365C4C34FF284511A4B /* DayOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13B0E5482CBD4103C6ABE326 /* DayOverview.swift */; };
+		390AD08D49ADC5CFD6382B77 /* PlannerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D091BE7C97A484CEB4996282 /* PlannerModels.swift */; };
+		3F4DCE9972391F0DD129B903 /* ReplanReviewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2EE9DDF1CB43064743E572 /* ReplanReviewSheet.swift */; };
+		49BCC7E4FFA2D409E2D04F44 /* HistoryUndo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ADD8E1B2C0344A216F82A2D /* HistoryUndo.swift */; };
+		51BD6018CC297BF8D7AAB300 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 252324811B5BC830291C27DF /* PrivacyInfo.xcprivacy */; };
+		6F0D50DBE1C09D2961F554A3 /* PlannerBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF9288E6B945AF7AFE13D9B /* PlannerBackup.swift */; };
+		70B7041CDBF2F146C5C74639 /* DaySettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99DCFCC2007E20506B85EC42 /* DaySettingsSheet.swift */; };
+		7CA005D26467CA939626D350 /* PrivacyPolicyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4484610C1E0F9D65905C375 /* PrivacyPolicyView.swift */; };
+		868CD56580181DBED45A48EE /* PacevynAppTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97D7B922D8C1DCD9600B4308 /* PacevynAppTests.swift */; };
+		895D760DBDDF4F16BF91DBB4 /* DayTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C41AA5F791A2145CA72E6C /* DayTimeline.swift */; };
+		92946380FF4D9794339A074E /* ConstraintStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04BB26204A4585FCE4BB95E /* ConstraintStore.swift */; };
+		A17974955D92B6B2DF92510E /* PlannerValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 571589127DE96DF0CA063806 /* PlannerValues.swift */; };
+		B908A3F38546C894E32163A3 /* SchedulingEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E5238A6E61985594DE72005 /* SchedulingEngine.swift */; };
+		BB2887C7C7A8E2D99641B69E /* TaskLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14992969DF5BC0F4C57AF8F3 /* TaskLibraryView.swift */; };
+		BEA95A8C0D4E3381297350C7 /* FlowDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65FCE8767D10B184315FC592 /* FlowDayApp.swift */; };
+		C08BFADA12C0DE6E495A82F5 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 2FF827F6CBBE5E605590AAD5 /* LaunchScreen.storyboard */; };
+		D0594814F207F3554BB31F53 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3248473FFC2739F7793CF9 /* SettingsView.swift */; };
+		D6B03331F3D80CAC13CDC1DC /* CaptureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98BC4A53A4522978E846E96E /* CaptureSheet.swift */; };
+		DB5E89EE0DDF975192E9F098 /* TaskEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3A1A13E48DA51E01974D896 /* TaskEditorSheet.swift */; };
+		DD7A9A84E9EE816770EAE78C /* CommitmentSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C911ADFA193BFA113E29E045 /* CommitmentSheet.swift */; };
+		DF08008F7EADAD65F725CC4E /* TaskRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCB1F1B988ADAB3A915392CC /* TaskRepository.swift */; };
+		E2DF1DE7C7DBDC19C115A436 /* DayTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14587C753AFDB5A7699562A /* DayTime.swift */; };
+		E2E2B479838B4CFA754F6FB8 /* FlowTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D224159974B81504AD5008 /* FlowTheme.swift */; };
+		E3AEEB5D0DDFCF54BFDD5535 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E15664AB602A74F2B42FFA26 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F38C9DAB62BB076A9D7BC44C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 223382502AFEDE3550DEBFD0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9205EDB753E5AF1A6BAEA354;
+			remoteInfo = TideSpace;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		13B0E5482CBD4103C6ABE326 /* DayOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOverview.swift; sourceTree = "<group>"; };
+		14992969DF5BC0F4C57AF8F3 /* TaskLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskLibraryView.swift; sourceTree = "<group>"; };
+		1B2EE9DDF1CB43064743E572 /* ReplanReviewSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplanReviewSheet.swift; sourceTree = "<group>"; };
+		1C2BFF753B8BB02BCC250800 /* TideSpace.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TideSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		252324811B5BC830291C27DF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2A1E275B1A4BEC6ED82034CD /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		31D224159974B81504AD5008 /* FlowTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowTheme.swift; sourceTree = "<group>"; };
+		4E5238A6E61985594DE72005 /* SchedulingEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SchedulingEngine.swift; sourceTree = "<group>"; };
+		571589127DE96DF0CA063806 /* PlannerValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerValues.swift; sourceTree = "<group>"; };
+		58F16AB0497FD68013F63495 /* PlannerRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerRootView.swift; sourceTree = "<group>"; };
+		5ABB88827401E9A3A22AA077 /* PacevynTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PacevynTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F3248473FFC2739F7793CF9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		65FCE8767D10B184315FC592 /* FlowDayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowDayApp.swift; sourceTree = "<group>"; };
+		69C41AA5F791A2145CA72E6C /* DayTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayTimeline.swift; sourceTree = "<group>"; };
+		6ADD8E1B2C0344A216F82A2D /* HistoryUndo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryUndo.swift; sourceTree = "<group>"; };
+		78C10BB6AA98E27654CBC310 /* CaptureParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureParser.swift; sourceTree = "<group>"; };
+		908F6CE1ECA7D67D6EF0909B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		97D7B922D8C1DCD9600B4308 /* PacevynAppTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacevynAppTests.swift; sourceTree = "<group>"; };
+		98BC4A53A4522978E846E96E /* CaptureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSheet.swift; sourceTree = "<group>"; };
+		99DCFCC2007E20506B85EC42 /* DaySettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaySettingsSheet.swift; sourceTree = "<group>"; };
+		9BF89DB1B4C123500DCFB491 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A04BB26204A4585FCE4BB95E /* ConstraintStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConstraintStore.swift; sourceTree = "<group>"; };
+		A2CE7BBFFBF814C21F711974 /* ReminderManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderManager.swift; sourceTree = "<group>"; };
+		A6B350D9AD9E460BE62377A5 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		BCB1F1B988ADAB3A915392CC /* TaskRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRepository.swift; sourceTree = "<group>"; };
+		C14587C753AFDB5A7699562A /* DayTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayTime.swift; sourceTree = "<group>"; };
+		C911ADFA193BFA113E29E045 /* CommitmentSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommitmentSheet.swift; sourceTree = "<group>"; };
+		D091BE7C97A484CEB4996282 /* PlannerModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerModels.swift; sourceTree = "<group>"; };
+		E15664AB602A74F2B42FFA26 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EB79A1DBC36F7A4C60221829 /* OpenSpaceSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenSpaceSheet.swift; sourceTree = "<group>"; };
+		EDF9288E6B945AF7AFE13D9B /* PlannerBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlannerBackup.swift; sourceTree = "<group>"; };
+		F3A1A13E48DA51E01974D896 /* TaskEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditorSheet.swift; sourceTree = "<group>"; };
+		F4484610C1E0F9D65905C375 /* PrivacyPolicyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyPolicyView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		37D420C9D437ADF12A0AD987 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5ABB88827401E9A3A22AA077 /* PacevynTests.xctest */,
+				1C2BFF753B8BB02BCC250800 /* TideSpace.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		56FC2990D558E18613243A0F = {
+			isa = PBXGroup;
+			children = (
+				6EDB6C752548459E1A32E49D /* PacevynTests */,
+				60E5134C8D641306B0704B94 /* TideSpace */,
+				37D420C9D437ADF12A0AD987 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5DBDB31B2FCE211EDA54465F /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				98BC4A53A4522978E846E96E /* CaptureSheet.swift */,
+				C911ADFA193BFA113E29E045 /* CommitmentSheet.swift */,
+				13B0E5482CBD4103C6ABE326 /* DayOverview.swift */,
+				99DCFCC2007E20506B85EC42 /* DaySettingsSheet.swift */,
+				69C41AA5F791A2145CA72E6C /* DayTimeline.swift */,
+				31D224159974B81504AD5008 /* FlowTheme.swift */,
+				EB79A1DBC36F7A4C60221829 /* OpenSpaceSheet.swift */,
+				58F16AB0497FD68013F63495 /* PlannerRootView.swift */,
+				F4484610C1E0F9D65905C375 /* PrivacyPolicyView.swift */,
+				1B2EE9DDF1CB43064743E572 /* ReplanReviewSheet.swift */,
+				5F3248473FFC2739F7793CF9 /* SettingsView.swift */,
+				A6B350D9AD9E460BE62377A5 /* SplashView.swift */,
+				F3A1A13E48DA51E01974D896 /* TaskEditorSheet.swift */,
+				14992969DF5BC0F4C57AF8F3 /* TaskLibraryView.swift */,
+				908F6CE1ECA7D67D6EF0909B /* TodayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5FB5F60E1B896DCA7E1459D0 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D091BE7C97A484CEB4996282 /* PlannerModels.swift */,
+				571589127DE96DF0CA063806 /* PlannerValues.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		60E5134C8D641306B0704B94 /* TideSpace */ = {
+			isa = PBXGroup;
+			children = (
+				E15664AB602A74F2B42FFA26 /* Assets.xcassets */,
+				65FCE8767D10B184315FC592 /* FlowDayApp.swift */,
+				9BF89DB1B4C123500DCFB491 /* Info.plist */,
+				252324811B5BC830291C27DF /* PrivacyInfo.xcprivacy */,
+				2FF827F6CBBE5E605590AAD5 /* LaunchScreen.storyboard */,
+				5FB5F60E1B896DCA7E1459D0 /* Models */,
+				E907C5F7A3075823ED7FE9C5 /* Services */,
+				5DBDB31B2FCE211EDA54465F /* Views */,
+			);
+			path = TideSpace;
+			sourceTree = "<group>";
+		};
+		6EDB6C752548459E1A32E49D /* PacevynTests */ = {
+			isa = PBXGroup;
+			children = (
+				97D7B922D8C1DCD9600B4308 /* PacevynAppTests.swift */,
+			);
+			path = PacevynTests;
+			sourceTree = "<group>";
+		};
+		E907C5F7A3075823ED7FE9C5 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				78C10BB6AA98E27654CBC310 /* CaptureParser.swift */,
+				A04BB26204A4585FCE4BB95E /* ConstraintStore.swift */,
+				C14587C753AFDB5A7699562A /* DayTime.swift */,
+				6ADD8E1B2C0344A216F82A2D /* HistoryUndo.swift */,
+				EDF9288E6B945AF7AFE13D9B /* PlannerBackup.swift */,
+				A2CE7BBFFBF814C21F711974 /* ReminderManager.swift */,
+				4E5238A6E61985594DE72005 /* SchedulingEngine.swift */,
+				BCB1F1B988ADAB3A915392CC /* TaskRepository.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		57DB1595B57439F57819A025 /* PacevynTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 115639096CC46A1B6EE2D736 /* Build configuration list for PBXNativeTarget "PacevynTests" */;
+			buildPhases = (
+				4718410F7C2D32BB4480B0F1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D567465E24C803E96412E96F /* PBXTargetDependency */,
+			);
+			name = PacevynTests;
+			packageProductDependencies = (
+			);
+			productName = PacevynTests;
+			productReference = 5ABB88827401E9A3A22AA077 /* PacevynTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9205EDB753E5AF1A6BAEA354 /* TideSpace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0E17285DFB7F25241D4CB4BA /* Build configuration list for PBXNativeTarget "TideSpace" */;
+			buildPhases = (
+				CBF7B8269D088410EDF90989 /* Sources */,
+				589D20B87D2BE60AB0F9F31B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TideSpace;
+			packageProductDependencies = (
+			);
+			productName = TideSpace;
+			productReference = 1C2BFF753B8BB02BCC250800 /* TideSpace.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		223382502AFEDE3550DEBFD0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 7F472530B727BD553854E39D /* Build configuration list for PBXProject "TideSpace" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 56FC2990D558E18613243A0F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 37D420C9D437ADF12A0AD987 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				57DB1595B57439F57819A025 /* PacevynTests */,
+				9205EDB753E5AF1A6BAEA354 /* TideSpace */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		589D20B87D2BE60AB0F9F31B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3AEEB5D0DDFCF54BFDD5535 /* Assets.xcassets in Resources */,
+				C08BFADA12C0DE6E495A82F5 /* LaunchScreen.storyboard in Resources */,
+				51BD6018CC297BF8D7AAB300 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4718410F7C2D32BB4480B0F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				868CD56580181DBED45A48EE /* PacevynAppTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CBF7B8269D088410EDF90989 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				042B8AE7D9D5D1E31317E9BC /* CaptureParser.swift in Sources */,
+				D6B03331F3D80CAC13CDC1DC /* CaptureSheet.swift in Sources */,
+				DD7A9A84E9EE816770EAE78C /* CommitmentSheet.swift in Sources */,
+				92946380FF4D9794339A074E /* ConstraintStore.swift in Sources */,
+				38DBA365C4C34FF284511A4B /* DayOverview.swift in Sources */,
+				70B7041CDBF2F146C5C74639 /* DaySettingsSheet.swift in Sources */,
+				E2DF1DE7C7DBDC19C115A436 /* DayTime.swift in Sources */,
+				895D760DBDDF4F16BF91DBB4 /* DayTimeline.swift in Sources */,
+				BEA95A8C0D4E3381297350C7 /* FlowDayApp.swift in Sources */,
+				E2E2B479838B4CFA754F6FB8 /* FlowTheme.swift in Sources */,
+				49BCC7E4FFA2D409E2D04F44 /* HistoryUndo.swift in Sources */,
+				27A3988CC311B2BE6070913B /* OpenSpaceSheet.swift in Sources */,
+				6F0D50DBE1C09D2961F554A3 /* PlannerBackup.swift in Sources */,
+				390AD08D49ADC5CFD6382B77 /* PlannerModels.swift in Sources */,
+				19E6B6C9213570A8AB747D2C /* PlannerRootView.swift in Sources */,
+				A17974955D92B6B2DF92510E /* PlannerValues.swift in Sources */,
+				7CA005D26467CA939626D350 /* PrivacyPolicyView.swift in Sources */,
+				1E56E4DD6C3679ACFB9D4954 /* ReminderManager.swift in Sources */,
+				3F4DCE9972391F0DD129B903 /* ReplanReviewSheet.swift in Sources */,
+				B908A3F38546C894E32163A3 /* SchedulingEngine.swift in Sources */,
+				D0594814F207F3554BB31F53 /* SettingsView.swift in Sources */,
+				23855AEA1372FD167FF2AFDD /* SplashView.swift in Sources */,
+				DB5E89EE0DDF975192E9F098 /* TaskEditorSheet.swift in Sources */,
+				BB2887C7C7A8E2D99641B69E /* TaskLibraryView.swift in Sources */,
+				DF08008F7EADAD65F725CC4E /* TaskRepository.swift in Sources */,
+				2FD052C44EEEA3258E47DDC7 /* TodayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D567465E24C803E96412E96F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9205EDB753E5AF1A6BAEA354 /* TideSpace */;
+			targetProxy = F38C9DAB62BB076A9D7BC44C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		2FF827F6CBBE5E605590AAD5 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				2A1E275B1A4BEC6ED82034CD /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		44818913065D37B0A73A588D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = TideSpace/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.techmigos.tidespace;
+				PRODUCT_MODULE_NAME = Tidepace;
+			};
+			name = Release;
+		};
+		47FF6FFE5597158F80B118D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = TideSpace;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		73A9F3763CBB9228DD8FDCC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.techmigos.tidespace.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TideSpace.app/TideSpace";
+			};
+			name = Release;
+		};
+		8D0FE2114C27A601F418FA7D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = TideSpace/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.techmigos.tidespace;
+				PRODUCT_MODULE_NAME = Tidepace;
+			};
+			name = Debug;
+		};
+		C43211094A342F714AA3B914 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = TideSpace;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		EF287B88AB67FF57D86E321E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.techmigos.tidespace.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/TideSpace.app/TideSpace";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0E17285DFB7F25241D4CB4BA /* Build configuration list for PBXNativeTarget "TideSpace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D0FE2114C27A601F418FA7D /* Debug */,
+				44818913065D37B0A73A588D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		115639096CC46A1B6EE2D736 /* Build configuration list for PBXNativeTarget "PacevynTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EF287B88AB67FF57D86E321E /* Debug */,
+				73A9F3763CBB9228DD8FDCC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7F472530B727BD553854E39D /* Build configuration list for PBXProject "TideSpace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C43211094A342F714AA3B914 /* Debug */,
+				47FF6FFE5597158F80B118D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 223382502AFEDE3550DEBFD0 /* Project object */;
+}

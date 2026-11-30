@@ -1,11 +1,11 @@
-name: I m here to help name you
+name: TideSpace
 options:
   bundleIdPrefix: com.techmigos
   developmentLanguage: en
 
 settings:
   base:
-    PRODUCT_NAME: I m here to help name you
+    PRODUCT_NAME: TideSpace
     SWIFT_VERSION: 6.0
     MARKETING_VERSION: 1.0
     CURRENT_PROJECT_VERSION: 1
@@ -40,7 +40,7 @@ settings:
       ENABLE_NS_ASSERTIONS: NO
 
 targets:
-  I m here to help name you:
+  TideSpace:
     type: application
     platform: iOS
     deploymentTarget: '17.0'
@@ -50,9 +50,9 @@ targets:
         PRODUCT_MODULE_NAME: Tidepace
         LD_RUNPATH_SEARCH_PATHS: ['$(inherited)', '@executable_path/Frameworks']
     sources:
-      - path: I m here to help name you
+      - path: TideSpace
     info:
-      path: I m here to help name you/Info.plist
+      path: TideSpace/Info.plist
       properties:
         CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
         CFBundleDisplayName: Tidepace
@@ -81,17 +81,17 @@ targets:
     sources:
       - path: PacevynTests
     dependencies:
-      - target: I m here to help name you
+      - target: TideSpace
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.techmigos.tidespace.tests
         GENERATE_INFOPLIST_FILE: YES
 
 schemes:
-  I m here to help name you:
+  TideSpace:
     build:
       targets:
-        I m here to help name you: all
+        TideSpace: all
         PacevynTests: [test]
     run:
       config: Debug
