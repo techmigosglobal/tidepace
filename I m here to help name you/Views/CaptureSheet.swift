@@ -2,6 +2,7 @@ import SwiftUI
 
 struct CaptureSheet: View {
     @Bindable var store: TaskRepository
+    let initialDate: Date?
     @Environment(\.dismiss) private var dismiss
     @FocusState private var focused: Bool
     @State private var text = ""
@@ -12,6 +13,17 @@ struct CaptureSheet: View {
     @State private var important = false
     @State private var energy = "Any"
     @State private var details = false
+    @State private var availableOnDate: Date?
+
+    init(store: TaskRepository, initialDate: Date? = nil) {
+        self.store = store
+        self.initialDate = initialDate
+        let futureDay = initialDate.flatMap { date -> Date? in
+            let dayStart = store.time.calendar.startOfDay(for: date)
+            return dayStart >= store.time.day(Date()).end ? dayStart : nil
+        }
+        _availableOnDate = State(initialValue: futureDay)
+    }
     private var parsed: TaskDraft {
         CaptureParser.capture(text, defaultDuration: store.preferences.defaultDuration, time: store.time)
     }
@@ -24,6 +36,15 @@ struct CaptureSheet: View {
                     intro
                     captureField
                     interpretations
+                    if let availableOnDate {
+                        HStack(spacing: 8) {
+                            Label("Queued for \(store.time.label(availableOnDate))", systemImage: "calendar.badge.clock")
+                                .font(.caption.weight(.medium)).foregroundStyle(FlowTheme.ink)
+                            Spacer()
+                            Button("Move to Today") { self.availableOnDate = nil }
+                                .font(.caption.weight(.semibold))
+                        }.flowCard(FlowTheme.sage)
+                    }
                     if dateEditor { dateCorrection }
                     if !parsed.unresolvedFields.isEmpty { warnings }
                     optionalDetails
@@ -56,9 +77,20 @@ struct CaptureSheet: View {
     }
     private var interpretations: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 10) { durationChip; dueChip }
-            VStack(alignment: .leading, spacing: 10) { durationChip; dueChip }
+            HStack(spacing: 10) { durationChip; dueChip; priorityChip }
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 10) { durationChip; dueChip }
+                priorityChip
+            }
         }
+    }
+    private var priorityChip: some View {
+        Button { important.toggle() } label: {
+            Label(important ? "Priority" : "Normal", systemImage: important ? "flag.fill" : "flag")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(important ? FlowTheme.amber : FlowTheme.ink)
+                .padding(12).background(important ? FlowTheme.peach : FlowTheme.surface, in: Capsule())
+        }.accessibilityLabel(important ? "Remove priority" : "Mark as priority")
     }
     private var durationChip: some View {
         Menu {
@@ -108,6 +140,6 @@ struct CaptureSheet: View {
     private func save() {
         var draft = parsed
         draft.duration = duration; draft.dueAt = due
-        if store.capture(draft, important: important, energy: energy) { dismiss() }
+        if store.capture(draft, important: important, energy: energy, availableOn: availableOnDate ?? .distantPast) { dismiss() }
     }
 }

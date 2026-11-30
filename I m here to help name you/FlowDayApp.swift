@@ -16,7 +16,7 @@ import SwiftData
             repository = try TaskRepository(container: container)
             failed = false
         } catch {
-            NSLog("Pacevyn local storage could not be opened.")
+            NSLog("Tidepace local storage could not be opened.")
             failed = true
         }
     }
@@ -25,17 +25,29 @@ import SwiftData
 @main struct FlowDayApp: App {
     @UIApplicationDelegateAdaptor(ReminderDelegate.self) private var reminderDelegate
     @State private var session = AppSession()
+    @State private var showingSplash = true
     @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup {
-            Group {
-                if let store = session.repository { PlannerRootView(store: store) }
-                else {
-                    VStack(spacing: 20) {
-                        ContentUnavailableView("Your plan is safe", systemImage: "externaldrive.badge.exclamationmark",
-                            description: Text("Pacevyn couldn't open local storage. No saved data has been replaced."))
-                        Button("Try again") { session.open() }.buttonStyle(.borderedProminent)
+            ZStack {
+                Group {
+                    if let store = session.repository { PlannerRootView(store: store) }
+                    else {
+                        VStack(spacing: 20) {
+                            ContentUnavailableView("Your plan is safe", systemImage: "externaldrive.badge.exclamationmark",
+                                description: Text("Tidepace couldn't open local storage. No saved data has been replaced."))
+                            Button("Try again") { session.open() }.buttonStyle(.borderedProminent)
+                        }
                     }
+                }
+                if showingSplash {
+                    SplashView {
+                        withAnimation(.easeOut(duration: 0.35)) {
+                            showingSplash = false
+                        }
+                    }
+                    .transition(.opacity.combined(with: .scale(scale: 1.04)))
+                    .zIndex(1)
                 }
             }
             .tint(FlowTheme.ink)

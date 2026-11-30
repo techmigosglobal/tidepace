@@ -1,7 +1,7 @@
 import SwiftUI
 
 private enum TodaySheet: Identifiable {
-    case capture, settings, task(PlannerTask), commitment(TimeConstraint?), review(ScheduleProposal)
+    case capture, settings, task(PlannerTask), commitment(TimeConstraint?), review(ScheduleProposal), openSpace(start: Date, end: Date)
     var id: String {
         switch self {
         case .capture: "capture"
@@ -9,6 +9,7 @@ private enum TodaySheet: Identifiable {
         case .task(let task): "task-\(task.id)"
         case .commitment(let item): "commitment-\(item?.id.uuidString ?? "new")"
         case .review(let proposal): "review-\(proposal.id)"
+        case .openSpace(let start, _): "openSpace-\(start.timeIntervalSince1970)"
         }
     }
 }
@@ -17,6 +18,7 @@ struct TodayView: View {
     @Bindable var store: TaskRepository
     @State private var sheet: TodaySheet?
     @State private var showCompleted = false
+    @State private var confirmClearCompleted = false
     var body: some View {
         NavigationStack {
             TimelineView(.periodic(from: .now, by: 60)) { _ in
@@ -40,10 +42,14 @@ struct TodayView: View {
             .navigationBarTitleDisplayMode(.inline)
             .safeAreaInset(edge: .bottom) { actionBar }
             .sheet(item: $sheet) { route in destination(route) }
-            .onChange(of: ReminderManager.shared.openedTaskID) { _, id in
-                if let id, let task = store.task(id) { sheet = .task(task) }
+            .onChange(of: ReminderManager.shared.openedTaskID, initial: true) { _, id in
+                guard let id else { return }
+                if let task = store.task(id) { sheet = .task(task) }
                 ReminderManager.shared.openedTaskID = nil
             }
+            .confirmationDialog("Clear completed tasks?", isPresented: $confirmClearCompleted, titleVisibility: .visible) {
+                Button("Clear completed", role: .destructive) { _ = store.clearCompletedTasks() }
+            } message: { Text("Removes finished tasks from your planner. Your active and upcoming work stays untouched.") }
             .alert("Let's adjust that", isPresented: Binding(
                 get: { sheet == nil && store.message != nil },
                 set: { if !$0 { store.message = nil } })) {
@@ -67,7 +73,7 @@ struct TodayView: View {
         ToolbarItem(placement: .topBarLeading) {
             HStack(spacing: 7) {
                 Image(systemName: "sun.horizon.fill").foregroundStyle(FlowTheme.ink)
-                Text("Pacevyn").font(.headline).foregroundStyle(FlowTheme.ink)
+                Text("Tidepace").font(.headline).foregroundStyle(FlowTheme.ink)
             }.accessibilityElement(children: .combine)
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -137,7 +143,9 @@ struct TodayView: View {
                     Image(systemName: "calendar.badge.plus").frame(width: 44, height: 44)
                 }.accessibilityLabel("Add fixed commitment").accessibilityIdentifier("addCommitment")
             }
-            DayTimeline(store: store, editTask: { sheet = .task($0) }, editCommitment: { sheet = .commitment($0) })
+            DayTimeline(store: store, editTask: { sheet = .task($0) },
+                        editCommitment: { sheet = .commitment($0) },
+                        selectGap: { sheet = .openSpace(start: $0, end: $1) })
         }
     }
     private var planningHours: String {
@@ -171,6 +179,8 @@ struct TodayView: View {
                     TaskActions(store: store, task: task) { sheet = .task(task) }
                 }.padding(.vertical, 8)
             }
+            Button("Clear completed", role: .destructive) { confirmClearCompleted = true }
+                .font(.caption.weight(.semibold)).padding(.top, 6)
         } label: {
             Text("\(store.tasks.filter(\.completed).count) small wins").font(.subheadline.weight(.semibold))
         }.flowCard()
@@ -190,6 +200,7 @@ struct TodayView: View {
         case .task(let task): TaskEditorSheet(store: store, task: task)
         case .commitment(let item): CommitmentSheet(store: store, item: item)
         case .review(let proposal): ReplanReviewSheet(store: store, proposal: proposal)
+        case .openSpace(let start, let end): OpenSpaceSheet(store: store, start: start, end: end)
         }
     }
 }

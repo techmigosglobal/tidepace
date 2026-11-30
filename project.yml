@@ -1,6 +1,6 @@
 name: I m here to help name you
 options:
-  bundleIdPrefix: com.superapp
+  bundleIdPrefix: com.techmigos
   developmentLanguage: en
 
 settings:
@@ -46,7 +46,8 @@ targets:
     deploymentTarget: '17.0'
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.superapp.imheretohelpnameyou379147
+        PRODUCT_BUNDLE_IDENTIFIER: com.techmigos.tidespace
+        PRODUCT_MODULE_NAME: Tidepace
         LD_RUNPATH_SEARCH_PATHS: ['$(inherited)', '@executable_path/Frameworks']
     sources:
       - path: I m here to help name you
@@ -54,11 +55,11 @@ targets:
       path: I m here to help name you/Info.plist
       properties:
         CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
-        CFBundleDisplayName: Pacevyn
+        CFBundleDisplayName: Tidepace
         CFBundleExecutable: $(EXECUTABLE_NAME)
         CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
         CFBundleInfoDictionaryVersion: 6.0
-        CFBundleName: $(PRODUCT_NAME)
+        CFBundleName: Tidepace
         CFBundlePackageType: $(PRODUCT_BUNDLE_PACKAGE_TYPE)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -72,18 +73,31 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        UISupportedInterfaceOrientations~ipad:
-          - UIInterfaceOrientationPortrait
-          - UIInterfaceOrientationPortraitUpsideDown
-          - UIInterfaceOrientationLandscapeLeft
-          - UIInterfaceOrientationLandscapeRight
+
+  PacevynTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: '17.0'
+    sources:
+      - path: PacevynTests
+    dependencies:
+      - target: I m here to help name you
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.techmigos.tidespace.tests
+        GENERATE_INFOPLIST_FILE: YES
 
 schemes:
   I m here to help name you:
     build:
       targets:
         I m here to help name you: all
+        PacevynTests: [test]
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - PacevynTests
     archive:
       config: Release

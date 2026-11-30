@@ -94,13 +94,20 @@ struct SchedulingEngine {
             return morning
         }
         if task.energy == "Low" {
+            var afternoonSlots: [DateInterval] = []
             for gap in gaps {
                 let afternoon = time.at(13 * 60, on: gap.start) ?? gap.start
                 let start = time.roundedUp(max(gap.start, afternoon))
-                let end = time.calendar.date(byAdding: .minute, value: task.duration, to: start) ?? start
-                if end <= gap.end && start < end && end <= (task.dueAt ?? .distantFuture) {
-                    return DateInterval(start: start, end: end)
+                if let end = time.calendar.date(byAdding: .minute, value: task.duration, to: start),
+                   end <= gap.end, start < end {
+                    afternoonSlots.append(DateInterval(start: start, end: end))
                 }
+            }
+            if let onTimeAfternoon = afternoonSlots.first(where: { $0.end <= (task.dueAt ?? .distantFuture) }) {
+                return onTimeAfternoon
+            }
+            if onTime.isEmpty, let lateAfternoon = afternoonSlots.first {
+                return lateAfternoon
             }
         }
         return feasible.first

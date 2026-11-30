@@ -29,7 +29,8 @@ struct OpenSpaceSheet: View {
                         Button { place(task) } label: {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(task.title).font(.headline)
-                                Text("\(task.durationMin) min · Place at \(store.time.clock(proposedStart))").font(.caption).foregroundStyle(FlowTheme.secondary)
+                                Text("\(task.durationMin) min\(task.importance ? " · Priority" : "") · Place at \(store.time.clock(proposedStart))")
+                                    .font(.caption).foregroundStyle(FlowTheme.secondary)
                             }.padding(.vertical, 6)
                         }
                     }

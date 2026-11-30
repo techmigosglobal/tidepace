@@ -39,7 +39,7 @@ struct CaptureParser {
                 warnings.append("More than one duration found. Choose one below.")
             }
         }
-        let uncertain = "(?i)\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|tonight|at|am|pm)\\b|\\d{1,2}[/:-]\\d{1,2}"
+        let uncertain = "(?i)\\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|tonight|am|pm)\\b|\\d{1,2}[/:-]\\d{1,2}|(?i)\\bat\\s+\\d{1,2}"
         if title.range(of: uncertain, options: .regularExpression) != nil {
             warnings.append("That date or time needs your review. Nothing is scheduled automatically.")
         }

@@ -30,12 +30,17 @@ struct TaskEditorSheet: View {
         _start = State(initialValue: block?.start ?? store.time.roundedUp(max(earliest, max(Date(), task.availableOn))))
         _locked = State(initialValue: block?.locked ?? false)
     }
+    private var isDeferredOrFuture: Bool {
+        let todayEnd = store.time.day(Date()).end
+        return task.availableOn >= todayEnd || (store.block(task.id)?.start ?? .distantPast) >= todayEnd
+    }
     var body: some View {
         NavigationStack {
             Form {
                 Section("The thought") {
                     TextField("Task title", text: $title, axis: .vertical)
                     Stepper("\(duration) minutes", value: $duration, in: 5...480, step: 5)
+                        .disabled(scheduled && locked)
                     Toggle("Priority", isOn: $important)
                     Picker("Energy preference", selection: $energy) {
                         Text("Any time").tag("Any")
@@ -47,7 +52,7 @@ struct TaskEditorSheet: View {
                 scheduleSection
                 Section {
                     Button(task.completed ? "Mark unfinished" : "Complete task") { store.toggleComplete(task); dismiss() }
-                    if !task.completed {
+                    if !task.completed && !isDeferredOrFuture {
                         Button("Defer to tomorrow") { if store.deferTask(task) { dismiss() } }
                     }
                     Button("Delete task", role: .destructive) { confirmDelete = true }
@@ -74,15 +79,19 @@ struct TaskEditorSheet: View {
     private var scheduleSection: some View {
         Section {
             Toggle("Place on timeline", isOn: $scheduled)
+                .disabled(store.block(task.id)?.locked == true && locked)
             if scheduled {
                 DatePicker("Start", selection: $start, displayedComponents: [.date, .hourAndMinute])
+                    .disabled(locked)
                 Text("Ends at \(store.time.clock(start.addingTimeInterval(Double(duration) * 60)))")
                     .font(.caption).foregroundStyle(FlowTheme.secondary)
-                if store.block(task.id)?.locked == true {
-                    Button("Unlock to move or resize") { store.toggleLock(task); locked = false }
-                } else { Toggle("Lock in place", isOn: $locked) }
+                Toggle("Lock in place", isOn: $locked)
+                if locked {
+                    Text("Locked tasks stay put during Replan. Turn off Lock to move, resize, or unschedule.")
+                        .font(.caption).foregroundStyle(FlowTheme.secondary)
+                }
             }
-            if task.availableOn >= store.time.day(Date()).end || (store.block(task.id)?.start ?? .distantPast) >= store.time.day(Date()).end {
+            if isDeferredOrFuture {
                 Label("Deferred until \(store.time.label(task.availableOn))", systemImage: "arrow.turn.up.right")
                     .font(.subheadline)
                 Button("Bring back to Today") { if store.bringToToday(task) { dismiss() } }

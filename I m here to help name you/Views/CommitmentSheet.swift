@@ -8,12 +8,17 @@ struct CommitmentSheet: View {
     @State private var start: Date
     @State private var end: Date
     @State private var confirmDelete = false
-    init(store: TaskRepository, item: TimeConstraint?) {
+    init(store: TaskRepository, item: TimeConstraint?, initialDate: Date = Date()) {
         self.store = store; self.item = item
-        let now = store.time.roundedUp(Date())
+        let fallback: Date
+        if store.time.calendar.isDateInToday(initialDate) {
+            fallback = store.time.roundedUp(Date())
+        } else {
+            fallback = store.time.at(store.preferences.startMinute, on: initialDate) ?? initialDate
+        }
         _title = State(initialValue: item?.title ?? "")
-        _start = State(initialValue: item?.start ?? now)
-        _end = State(initialValue: item?.end ?? now.addingTimeInterval(1800))
+        _start = State(initialValue: item?.start ?? fallback)
+        _end = State(initialValue: item?.end ?? fallback.addingTimeInterval(1800))
     }
     var body: some View {
         NavigationStack {

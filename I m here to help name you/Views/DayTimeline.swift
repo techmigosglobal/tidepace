@@ -12,7 +12,7 @@ struct DayTimeline: View {
     let store: TaskRepository
     let editTask: (PlannerTask) -> Void
     let editCommitment: (TimeConstraint) -> Void
-    @State private var chosenGap: TimelineEntry?
+    let selectGap: (Date, Date) -> Void
     private var entries: [TimelineEntry] {
         var items = store.todayBlocks.compactMap { block -> TimelineEntry? in
             guard let task = store.task(block.taskId) else { return nil }
@@ -42,7 +42,7 @@ struct DayTimeline: View {
                 Label("Some blocks overlap. Tap a block to adjust it.", systemImage: "exclamationmark.triangle")
                     .font(.caption).foregroundStyle(FlowTheme.amber)
             }
-        }.sheet(item: $chosenGap) { gap in OpenSpaceSheet(store: store, start: gap.start, end: gap.end) }
+        }
     }
     private func timelineRow(_ entry: TimelineEntry) -> some View {
         HStack(alignment: .top, spacing: 12) {
@@ -90,7 +90,7 @@ struct DayTimeline: View {
         }.buttonStyle(.plain).accessibilityHint("Edit this protected commitment")
     }
     private func gapCard(_ entry: TimelineEntry) -> some View {
-        Button { chosenGap = entry } label: {
+        Button { selectGap(entry.start, entry.end) } label: {
             HStack(spacing: 10) {
                 Image(systemName: "wind").foregroundStyle(FlowTheme.secondary)
                 VStack(alignment: .leading, spacing: 5) {
@@ -126,6 +126,8 @@ struct QueueRow: View {
     }
     private var metadata: String {
         var text = "\(task.durationMin) min"
+        if task.importance { text += " · Priority" }
+        if task.energy != "Any" { text += " · \(task.energy)" }
         if let block = store.block(task.id) { text += " · \(store.time.label(block.start)), \(store.time.clock(block.start))" }
         else if task.availableOn >= store.time.day(Date()).end { text += " · \(store.time.label(task.availableOn))" }
         else if let due = task.dueAt { text += " · Due \(store.time.label(due))" }

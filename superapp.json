@@ -4,7 +4,7 @@
       "path": ".",
       "framework": "swift",
       "settings": {
-        "iosBundleId": "com.superapp.imheretohelpnameyou379147"
+        "iosBundleId": "com.techmigos.tidespace"
       }
     }
   ]

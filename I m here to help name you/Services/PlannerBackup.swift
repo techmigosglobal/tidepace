@@ -21,7 +21,7 @@ struct PlannerBackup: Codable, Sendable {
     let commitments: [BackupCommitment]
     let preferences: BackupPreferences
     func validate() throws {
-        guard format == "pacevyn-planner-v1", tasks.count <= 20000, blocks.count <= tasks.count,
+        guard ["tidepace-planner-v1", "pacevyn-planner-v1"].contains(format), tasks.count <= 20000, blocks.count <= tasks.count,
               commitments.count <= 20000, Set(tasks.map(\.id)).count == tasks.count,
               Set(blocks.map(\.taskId)).count == blocks.count,
               Set(commitments.map(\.id)).count == commitments.count,
@@ -45,7 +45,7 @@ struct PlannerBackup: Codable, Sendable {
                   item.end.timeIntervalSince(item.start) <= 31 * 86400 else { throw invalid }
         }
     }
-    private var invalid: PlannerFailure { PlannerFailure(message: "This isn't a supported Pacevyn backup. Your current plan has not changed.") }
+    private var invalid: PlannerFailure { PlannerFailure(message: "This isn't a supported Tidepace backup. Your current plan has not changed.") }
     func encoded() throws -> Data {
         let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .millisecondsSince1970
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -77,7 +77,7 @@ struct BackupDocument: FileDocument {
 
 extension TaskRepository {
     func backup() throws -> BackupDocument {
-        let value = PlannerBackup(format: "pacevyn-planner-v1", exportedAt: Date(), tasks: tasks.map(\.value),
+        let value = PlannerBackup(format: "tidepace-planner-v1", exportedAt: Date(), tasks: tasks.map(\.value),
             blocks: blocks.map(\.value), commitments: constraints.map { BackupCommitment(id: $0.id, title: $0.title, start: $0.start, end: $0.end) },
             preferences: BackupPreferences(startMinute: preferences.startMinute, endMinute: preferences.endMinute, defaultDuration: preferences.defaultDuration))
         try value.validate()

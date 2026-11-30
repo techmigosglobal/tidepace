@@ -47,8 +47,14 @@ struct PlannerFailure: LocalizedError {
     func task(_ id: UUID) -> PlannerTask? { tasks.first { $0.id == id } }
     func block(_ id: UUID) -> TaskBlock? { blocks.first { $0.taskId == id } }
     var todayTasks: [PlannerTask] {
-        let end = time.day(Date()).end
-        return tasks.filter { $0.availableOn < end && (block($0.id)?.start ?? .distantPast) < end }
+        let day = time.day(Date())
+        return tasks.filter { task in
+            if let existing = block(task.id) {
+                if task.completed { return DayTime.overlaps(DateInterval(start: existing.start, end: existing.end), day) }
+                return existing.start < day.end
+            }
+            return task.availableOn < day.end
+        }
     }
     var queue: [PlannerTask] {
         tasks.filter { !$0.completed && (block($0.id) == nil || (block($0.id)?.start ?? .distantPast) >= time.day(Date()).end) }
@@ -75,7 +81,7 @@ struct PlannerFailure: LocalizedError {
 
     @discardableResult func perform(_ work: () throws -> Void) -> Bool {
         guard storageError == nil else {
-            message = "Please reopen Pacevyn before making more changes. Your saved data has not been replaced."
+            message = "Please reopen Tidepace before making more changes. Your saved data has not been replaced."
             return false
         }
         do {
@@ -83,7 +89,7 @@ struct PlannerFailure: LocalizedError {
             try context.save()
         } catch {
             context.rollback()
-            do { try reload() } catch { storageError = "Pacevyn couldn't read your saved plan. Your data has not been replaced." }
+            do { try reload() } catch { storageError = "Tidepace couldn't read your saved plan. Your data has not been replaced." }
             message = (error as? PlannerFailure)?.message ?? "Couldn't save this change. Your previous plan is safe. Please try again."
             return false
         }
@@ -92,13 +98,13 @@ struct PlannerFailure: LocalizedError {
             ReminderManager.shared.sync(tasks: tasks.map(\.value), blocks: blocks.map(\.value))
         } catch {
             ReminderManager.shared.clearAll()
-            storageError = "Your change was saved, but Pacevyn couldn't refresh your plan. Reopen the app before making more changes."
+            storageError = "Your change was saved, but Tidepace couldn't refresh your plan. Reopen the app before making more changes."
             message = storageError
         }
         return true
     }
 
-    func capture(_ draft: TaskDraft, important: Bool, energy: String) -> Bool {
+    func capture(_ draft: TaskDraft, important: Bool, energy: String, availableOn: Date = .distantPast) -> Bool {
         guard !draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               draft.title.count <= 2000, (5...480).contains(draft.duration),
               ["High", "Any", "Low"].contains(energy) else {
@@ -106,7 +112,7 @@ struct PlannerFailure: LocalizedError {
         }
         return perform {
             context.insert(PlannerTask(title: draft.title, duration: draft.duration, dueAt: draft.dueAt,
-                                       importance: important, energy: energy))
+                                       importance: important, energy: energy, availableOn: availableOn))
         }
     }
 
@@ -119,10 +125,11 @@ struct PlannerFailure: LocalizedError {
         let existing = block(task.id)?.value
         let end = time.calendar.date(byAdding: .minute, value: duration, to: start) ?? start
         let updated = scheduled ? BlockValue(taskId: task.id, start: start, end: end, locked: locked) : nil
-        if existing?.locked == true && existing != updated {
+        let timeChanged = existing?.start != updated?.start || existing?.end != updated?.end
+        if existing?.locked == true && updated?.locked != false && existing != updated {
             message = "Unlock this task on Today before moving or resizing it."; return false
         }
-        if let updated, !task.completed, existing != updated {
+        if let updated, !task.completed, timeChanged {
             let hours = time.bounds(on: start, start: preferences.startMinute, end: preferences.endMinute)
             if let error = SchedulingEngine.placementError(updated, others: blocks.map(\.value),
                 constraints: constraints.map(\.value), hours: hours, now: Date()) {
@@ -186,12 +193,28 @@ struct PlannerFailure: LocalizedError {
             context.delete(task)
         }
     }
+    func clearCompletedTasks() -> Bool {
+        let completed = tasks.filter(\.completed)
+        guard !completed.isEmpty else { return true }
+        return perform {
+            for task in completed {
+                replaceBlock(task.id, with: nil)
+                context.delete(task)
+            }
+            for snapshot in snapshots { context.delete(snapshot) }
+            for proposal in try context.fetch(FetchDescriptor<ReplanProposal>()) { context.delete(proposal) }
+        }
+    }
     func replaceBlock(_ taskId: UUID, with value: BlockValue?) {
         for old in blocks where old.taskId == taskId { context.delete(old) }
         if let value { context.insert(TaskBlock(taskId: taskId, start: value.start, end: value.end, locked: value.locked)) }
     }
 
     func proposePlan() -> ScheduleProposal? {
+        guard storageError == nil else {
+            message = "Please reopen Tidepace before replanning. Your saved data has not been replaced."
+            return nil
+        }
         updateTimeZone()
         let proposal = SchedulingEngine.proposePlan(date: Date(), tasks: tasks.map(\.value), blocks: blocks.map(\.value),
             constraints: constraints.map(\.value), startMinute: preferences.startMinute,
@@ -253,7 +276,8 @@ struct PlannerFailure: LocalizedError {
     }
 
     func undoSchedule() -> Bool {
-        perform {
+        var staleReason: String?
+        let ok = perform {
             guard let snapshot = snapshots.max(by: { $0.createdAt < $1.createdAt }) else {
                 throw PlannerFailure(message: "There's no schedule change to undo yet.")
             }
@@ -267,6 +291,11 @@ struct PlannerFailure: LocalizedError {
                     return duration == item.durationMin && (change.availabilityFrom ?? item.availableOn) <= from.start
                 }
                 return true
+            }
+            if safe.isEmpty {
+                context.delete(snapshot)
+                staleReason = "Recent edits changed those tasks, so the last schedule change could not be restored."
+                return
             }
             let ids = Set(safe.map(\.taskId))
             let others = blocks.map(\.value).filter { !ids.contains($0.taskId) } + safe.compactMap(\.from)
@@ -290,6 +319,8 @@ struct PlannerFailure: LocalizedError {
             }
             context.delete(snapshot)
         }
+        if let staleReason { message = staleReason; return false }
+        return ok
     }
 
     func updatePreferences(start: Int, end: Int, duration: Int) -> Bool {

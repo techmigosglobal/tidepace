@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import PlannerCore
 
-@Suite("Pacevyn capture and deterministic scheduling")
+@Suite("Tidepace capture and deterministic scheduling")
 struct PlannerCoreTests {
     let time = DayTime(timeZoneID: "America/New_York")
     func date(_ text: String) -> Date { ISO8601DateFormatter().date(from: text)! }
@@ -114,5 +114,21 @@ struct PlannerCoreTests {
         let changes = try PlannerCodec.decode([ProposalChange].self, from: Data(text.utf8))
         #expect(changes.first?.taskId == id)
         #expect(changes.first?.availabilityFrom == nil)
+    }
+    @Test("Preposition 'at' in normal phrases does not trigger a time warning")
+    func prepositionAtNoWarning() {
+        let draft = CaptureParser.capture("Pick up groceries at the market", defaultDuration: 30, time: time)
+        #expect(draft.unresolvedFields.isEmpty)
+        let timed = CaptureParser.capture("Meet Sam at 4pm", defaultDuration: 30, time: time)
+        #expect(!timed.unresolvedFields.isEmpty)
+    }
+    @Test("Overdue low-energy task still prefers an afternoon slot when available")
+    func lowEnergyOverdueAfternoon() throws {
+        let now = date("2026-06-01T12:00:00Z") // 08:00 America/New_York
+        let overdue = task(duration: 30, due: date("2026-05-31T23:59:00Z"), energy: "Low")
+        let plan = SchedulingEngine.proposePlan(date: now, tasks: [overdue], blocks: [],
+            constraints: [], startMinute: 540, endMinute: 1020, constraintsVersion: 1, time: time, now: now)
+        let to = try #require(plan.changes.first?.to)
+        #expect(time.calendar.component(.hour, from: to.start) >= 13)
     }
 }

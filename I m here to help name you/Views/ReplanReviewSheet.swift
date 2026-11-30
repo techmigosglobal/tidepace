@@ -20,7 +20,7 @@ struct ReplanReviewSheet: View {
                     if changes.isEmpty { noChanges }
                     ForEach(changes) { change in changeCard(change) }
                     if !proposal.issues.isEmpty { issues }
-                    Text("Nothing moves until you approve. You can undo the last accepted schedule change, even after reopening Pacevyn.")
+                    Text("Nothing moves until you approve. You can undo the last accepted schedule change, even after reopening Tidepace.")
                         .font(.caption).foregroundStyle(FlowTheme.secondary)
                 }.padding(22)
             }

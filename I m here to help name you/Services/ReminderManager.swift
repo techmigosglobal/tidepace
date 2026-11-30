@@ -11,6 +11,7 @@ import UIKit
     private var scheduleRevision = 0
     private var cleanupRevision = 0
     private var liveBlocks: [UUID: BlockValue] = [:]
+    private var hasSyncedBlocks = false
     var enabled: Bool { didSet { defaults.set(enabled, forKey: "reminders.enabled") } }
     var quietStart: Int { didSet { defaults.set(quietStart, forKey: "reminders.quietStart") } }
     var quietEnd: Int { didSet { defaults.set(quietEnd, forKey: "reminders.quietEnd") } }
@@ -53,6 +54,7 @@ import UIKit
         let taskIDs = Set(tasks.filter { !$0.completed }.map(\.id))
         liveBlocks = [:]
         for block in blocks where taskIDs.contains(block.taskId) { liveBlocks[block.taskId] = block }
+        hasSyncedBlocks = true
         let candidates = blocks.filter { taskIDs.contains($0.taskId) && $0.start > Date() }
         enqueue {
             guard revision == self.scheduleRevision else { return }
@@ -61,10 +63,10 @@ import UIKit
             let pending = await self.center.pendingNotificationRequests()
             guard revision == self.scheduleRevision else { return }
             let obsolete = pending.filter { request in
-                if request.identifier.hasPrefix("pacevyn-start-") { return true }
-                guard request.identifier.hasPrefix("pacevyn-") else { return false }
+                if request.identifier.hasPrefix("tidepace-start-") || request.identifier.hasPrefix("pacevyn-start-") { return true }
+                guard request.identifier.hasPrefix("tidepace-") || request.identifier.hasPrefix("pacevyn-") else { return false }
                 if !self.enabled || !self.allowed { return true }
-                if request.identifier.hasPrefix("pacevyn-snooze-") {
+                if request.identifier.hasPrefix("tidepace-snooze-") || request.identifier.hasPrefix("pacevyn-snooze-") {
                     guard self.matchesPlacement(request.content.userInfo) else { return true }
                     if let trigger = request.trigger as? UNCalendarNotificationTrigger,
                        let date = trigger.nextTriggerDate() { return self.isQuiet(date) }
@@ -76,7 +78,7 @@ import UIKit
             guard revision == self.scheduleRevision else { return }
             let outdated = delivered.filter { notification in
                 let request = notification.request
-                guard request.identifier.hasPrefix("pacevyn-") else { return false }
+                guard request.identifier.hasPrefix("tidepace-") || request.identifier.hasPrefix("pacevyn-") else { return false }
                 return !self.enabled || !self.allowed || !self.matchesPlacement(request.content.userInfo)
             }
             self.center.removeDeliveredNotifications(withIdentifiers: outdated.map { $0.request.identifier })
@@ -84,12 +86,15 @@ import UIKit
             guard self.enabled && self.allowed else { return }
             let obsoleteIDs = Set(obsolete.map(\.identifier))
             let retainedSnoozes = pending.filter {
-                $0.identifier.hasPrefix("pacevyn-snooze-") && !obsoleteIDs.contains($0.identifier)
+                ($0.identifier.hasPrefix("tidepace-snooze-") || $0.identifier.hasPrefix("pacevyn-snooze-"))
+                    && !obsoleteIDs.contains($0.identifier)
             }.count
-            for block in candidates.sorted(by: { $0.start < $1.start }).prefix(max(0, 60 - retainedSnoozes)) {
+            for block in candidates
+                .filter({ !self.isQuiet($0.start) })
+                .sorted(by: { $0.start < $1.start })
+                .prefix(max(0, 60 - retainedSnoozes)) {
                 guard revision == self.scheduleRevision else { return }
-                if self.isQuiet(block.start) { continue }
-                let id = "pacevyn-start-\(block.taskId)"
+                let id = "tidepace-start-\(block.taskId)"
                 do {
                     try await self.schedule(id: id, taskID: block.taskId, placement: block, at: block.start)
                     guard revision == self.scheduleRevision else {
@@ -118,10 +123,10 @@ import UIKit
     private func content(taskID: UUID?, placement: BlockValue? = nil) -> UNMutableNotificationContent {
         let content = UNMutableNotificationContent()
         content.title = "A little room for your next step"
-        content.body = "Open Pacevyn to see your plan. Your task details stay private."
+        content.body = "Open Tidepace to see your plan. Your task details stay private."
         content.sound = .default
-        content.threadIdentifier = "pacevyn-plan"
-        content.categoryIdentifier = "PACEVYN_TASK"
+        content.threadIdentifier = "tidepace-plan"
+        content.categoryIdentifier = "TIDEPACE_TASK"
         if let taskID { content.userInfo["taskID"] = taskID.uuidString }
         if let placement {
             content.userInfo["placementStart"] = placement.start.timeIntervalSince1970
@@ -146,9 +151,9 @@ import UIKit
             }
             do {
                 let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 5, repeats: false)
-                try await self.center.add(UNNotificationRequest(identifier: "pacevyn-test", content: self.content(taskID: nil), trigger: trigger))
+                try await self.center.add(UNNotificationRequest(identifier: "tidepace-test", content: self.content(taskID: nil), trigger: trigger))
                 guard cleanup == self.cleanupRevision, self.enabled else {
-                    self.center.removePendingNotificationRequests(withIdentifiers: ["pacevyn-test"])
+                    self.center.removePendingNotificationRequests(withIdentifiers: ["tidepace-test"])
                     return
                 }
                 self.feedback = "A private test reminder is scheduled in 5 seconds. Test reminders ignore quiet hours; normal reminders do not."
@@ -162,15 +167,27 @@ import UIKit
         let operation = enqueue {
             await self.refresh()
             guard cleanup == self.cleanupRevision, self.enabled && self.allowed, !self.isQuiet(date) else { return }
-            let placement = taskID.flatMap { self.liveBlocks[$0] }
-            if taskID != nil {
-                guard let placement, placement.start == scheduledStart, placement.end == scheduledEnd else { return }
+            let placement: BlockValue?
+            if let taskID {
+                if self.hasSyncedBlocks {
+                    guard let live = self.liveBlocks[taskID],
+                          live.start == scheduledStart, live.end == scheduledEnd else { return }
+                    placement = live
+                } else if let scheduledStart, let scheduledEnd {
+                    // Cold-launch background snooze before repository sync: schedule now; sync() validates once loaded.
+                    placement = BlockValue(taskId: taskID, start: scheduledStart, end: scheduledEnd, locked: false)
+                } else {
+                    return
+                }
+            } else {
+                placement = nil
             }
-            let id = "pacevyn-snooze-\(taskID?.uuidString ?? "test")"
+            let id = "tidepace-snooze-\(taskID?.uuidString ?? "test")"
             do {
                 try await self.schedule(id: id, taskID: taskID, placement: placement, at: date)
                 let latest = taskID.flatMap { self.liveBlocks[$0] }
-                let unchanged = taskID == nil || (latest?.start == scheduledStart && latest?.end == scheduledEnd)
+                let unchanged = taskID == nil || !self.hasSyncedBlocks
+                    || (latest?.start == scheduledStart && latest?.end == scheduledEnd)
                 if cleanup != self.cleanupRevision || !self.enabled || !unchanged || self.isQuiet(date) {
                     self.center.removePendingNotificationRequests(withIdentifiers: [id])
                 }
@@ -199,7 +216,7 @@ final class ReminderDelegate: NSObject, UIApplicationDelegate, UNUserNotificatio
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         let snooze = UNNotificationAction(identifier: "SNOOZE", title: "Snooze 10 minutes", options: [])
-        center.setNotificationCategories([UNNotificationCategory(identifier: "PACEVYN_TASK",
+        center.setNotificationCategories([UNNotificationCategory(identifier: "TIDEPACE_TASK",
             actions: [snooze], intentIdentifiers: [])])
         return true
     }

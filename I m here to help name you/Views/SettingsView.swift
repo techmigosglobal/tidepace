@@ -26,15 +26,19 @@ struct SettingsView: View {
                         .font(.caption).foregroundStyle(FlowTheme.secondary)
                     Button("Delete all planner data", role: .destructive) { confirmDelete = true }
                 }
-                Section("About Pacevyn") {
+                Section("About Tidepace") {
                     NavigationLink { PrivacyPolicyView() } label: { Label("Privacy policy", systemImage: "hand.raised") }
                     NavigationLink { PlannerHelpView() } label: { Label("How planning works", systemImage: "questionmark.circle") }
-                    LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+                    LabeledContent("Version") {
+                        let short = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+                        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+                        Text("\(short) (\(build))")
+                    }
                 }
             }
             .scrollContentBackground(.hidden).background(FlowTheme.background).navigationTitle("Settings")
             .sheet(isPresented: $hours) { DaySettingsSheet(store: store) }
-            .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "Pacevyn-backup") { result in
+            .fileExporter(isPresented: $exporting, document: document, contentType: .json, defaultFilename: "Tidepace-backup") { result in
                 if case .failure = result { feedback = "Export didn't finish. Your local planner has not changed." }
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in prepareImport(result) }
@@ -67,7 +71,7 @@ struct SettingsView: View {
     }
     private func prepareImport(_ result: Result<URL, Error>) {
         do { imported = try PlannerBackup.read(result.get()); confirmImport = true }
-        catch { feedback = (error as? PlannerFailure)?.message ?? "Couldn't read this backup. Choose a Pacevyn JSON backup. Your current plan is unchanged." }
+        catch { feedback = (error as? PlannerFailure)?.message ?? "Couldn't read this backup. Choose a Tidepace JSON backup. Your current plan is unchanged." }
     }
 }
 
@@ -101,7 +105,7 @@ struct ReminderSettingsView: View {
             Section {
                 LabeledContent("Scheduled reminders", value: "\(reminders.scheduledCount)")
                 Button("Send a test reminder") { Task { await reminders.testReminder() } }
-                Text("Up to 60 upcoming task starts are scheduled. Reopening Pacevyn refreshes them. Focus and system settings can silence or delay delivery; reminders are not alarms.")
+                Text("Up to 60 upcoming task starts are scheduled. Reopening Tidepace refreshes them. Focus and system settings can silence or delay delivery; reminders are not alarms.")
                     .font(.caption).foregroundStyle(FlowTheme.secondary)
             }
         }
