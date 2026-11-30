@@ -29,6 +29,7 @@ struct CaptureSheet: View {
     }
     private var duration: Int { durationOverride ?? parsed.duration }
     private var due: Date? { clearDue ? nil : (dueOverride ?? parsed.dueAt) }
+    private var canSave: Bool { !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -48,7 +49,7 @@ struct CaptureSheet: View {
                     if dateEditor { dateCorrection }
                     if !parsed.unresolvedFields.isEmpty { warnings }
                     optionalDetails
-                    if !text.isEmpty {
+                    if canSave {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("WILL SAVE AS").font(.caption2.weight(.semibold)).foregroundStyle(FlowTheme.secondary)
                             Text(parsed.title).font(.headline)
@@ -56,11 +57,20 @@ struct CaptureSheet: View {
                                 .font(.caption).foregroundStyle(FlowTheme.secondary)
                         }
                     }
-                    SaveAction(title: "Save thought", enabled: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, action: save)
                 }.padding(24)
             }
             .background(FlowTheme.background).navigationTitle("Quick capture").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save", action: save).fontWeight(.semibold).disabled(!canSave)
+                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                SaveAction(title: "Save thought", enabled: canSave, action: save)
+                    .padding(.horizontal, 22).padding(.top, 10).padding(.bottom, 8)
+                    .background(.ultraThinMaterial)
+            }
             .plannerAlerts(store).onAppear { focused = true }
         }.presentationDetents([.large]).presentationDragIndicator(.visible)
     }
@@ -74,6 +84,12 @@ struct CaptureSheet: View {
         TextField("e.g. Send the proposal tomorrow 30 min", text: $text, axis: .vertical)
             .font(.title3).lineLimit(2...4).padding(20).background(FlowTheme.surface, in: RoundedRectangle(cornerRadius: 22))
             .focused($focused).submitLabel(.done).onSubmit(save).accessibilityIdentifier("captureInput")
+            .onChange(of: text) { oldValue, newValue in
+                if newValue.count == oldValue.count + 1, newValue.last == "\n" {
+                    text = String(newValue.dropLast())
+                    if canSave { save() } else { focused = false }
+                }
+            }
     }
     private var interpretations: some View {
         ViewThatFits(in: .horizontal) {
